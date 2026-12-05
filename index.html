@@ -192,6 +192,11 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
         </article>
       </div>
       <article class="card" style="margin-top:14px">
+        <h3>نمودار تابع چندضابطه‌ای</h3>
+        <div class="graph-wrap"><div id="graph-piecewise"></div><div class="graph-caption">نمایش بخشی از دامنه؛ دایره توخالی یعنی آن نقطه در آن ضابطه شامل نیست.</div></div>
+        <p>در x=۱۰، نقطه (۱۰،۰) باز و (۱۰،۵۰۰) بسته است. در x=۱۰۰، نقطه (۱۰۰،۵۰۰۰) باز و (۱۰۰،۱۲۰۰۰) بسته است؛ پس مرز بازه‌ها باید دقیق بررسی شود.</p>
+      </article>
+      <article class="card" style="margin-top:14px">
         <h3>محاسبه‌گر تابع چندضابطه‌ای</h3>
         <p>مقدار مصرف را تغییر بده و ببین کدام ضابطه انتخاب می‌شود.</p>
         <div class="control">
@@ -344,6 +349,28 @@ makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,points:[[-1,0,tru
 makeGraph("graph-trig",x=>10+10*Math.sin(x),{xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,steps:8});
 makeGraph("graph-growth",x=>Math.pow(3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
 makeGraph("graph-decay",x=>Math.pow(1/3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+function makePiecewiseGraph(){
+ const root=document.getElementById("graph-piecewise");if(!root)return;
+ const W=520,H=280,L=48,R=18,T=14,B=34,pw=W-L-R,ph=H-T-B;
+ const X=x=>L+(x/120)*pw, Y=y=>T+(1-y/15000)*ph;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع چندضابطه‌ای تعرفه برق">';
+ for(let i=0;i<=6;i++){
+  const x=i*20,px=X(x),y=i*2500,py=Y(y);
+  s+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
+  s+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
+  s+='<text class="graph-label" x="'+px+'" y="'+(H-12)+'" text-anchor="middle">'+x+'</text>';
+  s+='<text class="graph-label" x="'+(L-8)+'" y="'+(py+3)+'" text-anchor="end">'+(y/1000)+'k</text>';
+ }
+ s+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+ s+='<path class="graph-curve" d="M '+X(0)+' '+Y(0)+' L '+X(10)+' '+Y(0)+'"/>';
+ s+='<path class="graph-curve" d="M '+X(10)+' '+Y(500)+' L '+X(100)+' '+Y(5000)+'"/>';
+ s+='<path class="graph-curve" d="M '+X(100)+' '+Y(12000)+' L '+X(120)+' '+Y(14400)+'"/>';
+ const dot=(x,y,filled)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.8" fill="'+(filled?"#65d5e8":"#0d1628")+'" stroke="#65d5e8" stroke-width="2"/>';
+ s+=dot(0,0,true)+dot(10,0,false)+dot(10,500,true)+dot(100,5000,false)+dot(100,12000,true)+dot(120,14400,true);
+ s+='<text class="graph-label" x="'+(L+pw-3)+'" y="'+(H-2)+'" text-anchor="end">مصرف x</text></svg>';
+ root.innerHTML=s;
+}
+makePiecewiseGraph();
 function updateUsage(){
   const x=Number(document.getElementById("usage").value); let y,rule;
   if(x<10){y=0;rule="ضابطه اول: 0";}
