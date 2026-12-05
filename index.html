@@ -544,8 +544,11 @@ function drawEnteredFunction(){
   error.textContent="";
   try{
     const expression=normalizeMathExpression(document.getElementById("function-expression").value);
-    const xmin=Number(document.getElementById("function-xmin").value);
-    const xmax=Number(document.getElementById("function-xmax").value);
+    const xminText=document.getElementById("function-xmin").value.trim();
+    const xmaxText=document.getElementById("function-xmax").value.trim();
+    if(!xminText||!xmaxText)throw new Error("ابتدا و انتهای دامنه را وارد کن.");
+    const xmin=Number(xminText);
+    const xmax=Number(xmaxText);
     if(!Number.isFinite(xmin)||!Number.isFinite(xmax)||xmin>=xmax)throw new Error("ابتدا و انتهای دامنه را درست وارد کن.");
     if(xmin< -100||xmax>100||xmax-xmin>100)throw new Error("دامنه x باید در محدوده ۱۰۰ تا منفی ۱۰۰ و با فاصله حداکثر ۱۰۰ باشد.");
     const fn=parseMathExpression(expression);
@@ -608,6 +611,7 @@ function renderLinePicker(){
   chart.addEventListener("click",event=>{
     const rect=chart.getBoundingClientRect();
     const px=(event.clientX-rect.left)/rect.width*W,py=(event.clientY-rect.top)/rect.height*H;
+    if(px<L||px>L+pw||py<T||py>T+ph)return;
     const x=Math.max(-5,Math.min(5,Math.round((px-L)/pw*10-5)));
     const y=Math.max(-5,Math.min(5,Math.round(5-(py-T)/ph*10)));
     if(lineState.length===2)lineState.length=0;
@@ -622,10 +626,12 @@ function renderLinePicker(){
 function solveLineFromInputs(){
   const result=document.getElementById("line-result");
   result.textContent="";
-  const x1=Number(document.getElementById("line-x1").value);
-  const y1=Number(document.getElementById("line-y1").value);
-  const x2=Number(document.getElementById("line-x2").value);
-  const y2=Number(document.getElementById("line-y2").value);
+  const rawValues=["line-x1","line-y1","line-x2","line-y2"].map(id=>document.getElementById(id).value.trim());
+  if(rawValues.some(value=>value==="")){
+    result.textContent="مختصات هر چهار مقدار را وارد کن.";
+    return;
+  }
+  const [x1,y1,x2,y2]=rawValues.map(Number);
   if(![x1,y1,x2,y2].every(Number.isFinite)){
     result.textContent="مختصات هر چهار مقدار را وارد کن.";
     return;
