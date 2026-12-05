@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="رشد و کاهش با ضریب ثابت و محاسبه مقدار تابع نمایی.">
+  <title>تابع نمایی | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/lesson.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html">تابع ثابت و خطی</a><a href="piecewise.html">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html" class="active" aria-current="page">نمایی</a><a href="tools.html">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">درس ۳ · پودمان اول</div>
+        <h1>تابع نمایی</h1>
+        <p>رشد و کاهش با ضریب ثابت و محاسبه مقدار تابع نمایی.</p>
+        
+      </div>
+    </header>
+    <div class="content-section"><div class="grid-2">
+        <article class="card">
+          <h3>شکل کلی تابع نمایی</h3>
+          <div class="formula">f(x) = aˣ &nbsp;&nbsp; (a &gt; 0 و a ≠ 1)</div>
+          <p>با یک واحد افزایش x، مقدار تابع در پایه a ضرب می‌شود.</p>
+          <ul class="steps"><li>اگر a بزرگ‌تر از ۱ باشد، تابع صعودی است.</li><li>اگر a بین صفر و ۱ باشد، تابع نزولی است.</li><li>دامنه تابع نمایی R و مقدارهای آن همواره مثبت‌اند.</li><li>نمودار تابع aˣ از نقطه (۰،۱) می‌گذرد.</li></ul>
+        </article>
+        <article class="card">
+          <h3>مقایسه دو رفتار</h3>
+          <div class="grid-2">
+            <div><div class="formula">y = 2ˣ</div><div id="graph-growth" class="graph-wrap"></div><p style="font-size:11px">پایه بزرگ‌تر از ۱؛ رشد</p></div>
+            <div><div class="formula">y = (۱/۲)ˣ</div><div id="graph-decay" class="graph-wrap"></div><p style="font-size:11px">پایه بین صفر و ۱؛ کاهش</p></div>
+          </div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>کاربرد اول: رشد جمعیت</h3>
+        <p>فرض کن مقدار اولیه ۱۰ باشد و در هر مرحله دو برابر شود. مدل ساده آن چنین است:</p>
+        <div class="formula">P(t) = 10 × 2ᵗ</div>
+        <p>مثلاً پس از ۲ مرحله: ۱۰ × ۲ × ۲ = ۴۰.</p>
+        <div class="control">
+          <div class="control-row"><label for="years-growth">تعداد مرحله</label><b id="growth-years-label">۲ مرحله</b></div>
+          <input id="years-growth" type="range" min="0" max="5" step="1" value="2">
+          <div class="result" id="growth-result">۴۰</div>
+        </div>
+        <h3 style="margin-top:22px">کاربرد دوم: استهلاک دستگاه</h3>
+        <p>فرض کن مقدار اولیه یک دستگاه ۸۰ میلیون تومان باشد و در هر مرحله نصف شود. مدل ساده آن چنین است:</p>
+        <div class="formula">V(n) = 80 × (1/2)ⁿ</div>
+        <p>مثلاً پس از ۲ مرحله: ۸۰ ÷ ۲ ÷ ۲ = ۲۰ میلیون تومان.</p>
+        <div class="control">
+          <div class="control-row"><label for="years-decay">تعداد مرحله</label><b id="decay-years-label">۲ مرحله</b></div>
+          <input id="years-decay" type="range" min="0" max="4" step="1" value="2">
+          <div class="result" id="decay-result">۲۰ میلیون تومان</div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="exponential"></div></div><p class="source-note">منبع: کتاب ریاضی (۳)، پودمان اول.</p>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
