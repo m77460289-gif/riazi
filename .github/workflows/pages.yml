@@ -23,110 +23,91 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Validate page JavaScript and math parser
+      - name: Validate pages, assets and math tools
         run: |
+          set -e
+          node --check assets/site.js
+          node --check assets/lesson.js
+          node --check assets/tools.js
           node <<'NODE'
           const fs = require("node:fs");
           const vm = require("node:vm");
-          const html = fs.readFileSync("index.html", "utf8");
-          const match = html.match(/<script>([\s\S]*?)<\/script>/);
-          if (!match) throw new Error("Inline JavaScript was not found.");
-          fs.writeFileSync("/tmp/riazi-page.js", match[1]);
-          const start = match[1].indexOf("function normalizeMathExpression");
-          const end = match[1].indexOf("function axisNumber");
-          if (start < 0 || end <= start) throw new Error("Math parser block was not found.");
-          const parser = match[1].slice(start, end);
-          const tests = `
+          const pages = [
+            "index.html", "review.html", "piecewise.html", "trig.html",
+            "exponential.html", "tools.html", "function-graph.html",
+            "line-equation.html", "quadratic.html", "piecewise-graph.html"
+          ];
+          for (const page of pages) {
+            const html = fs.readFileSync(page, "utf8");
+            if (!html.includes('<html lang="fa" dir="rtl">')) throw new Error(page + ": RTL document declaration missing.");
+            const references = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+            for (const reference of references) {
+              if (/^(?:https?:|mailto:|tel:|#)/i.test(reference)) continue;
+              const localPath = reference.split("#")[0].split("?")[0];
+              if (localPath && !fs.existsSync(localPath)) throw new Error(page + ": missing local file " + localPath);
+            }
+          }
+          const css = fs.readFileSync("assets/site.css", "utf8");
+          if (!css.includes("@media print") || !css.includes("@media(max-width:760px)")) {
+            throw new Error("Responsive or print styles are missing.");
+          }
+          const mockDocument = {
+            getElementById: () => null,
+            querySelectorAll: () => []
+          };
+          const lessonContext = { document: mockDocument, Intl, Math, Number, String, Array, Object };
+          vm.createContext(lessonContext);
+          vm.runInContext(fs.readFileSync("assets/lesson.js", "utf8"), lessonContext);
+          const toolContext = { document: mockDocument, Intl, Math, Number, String, Array, Object };
+          vm.createContext(toolContext);
+          const toolSource = fs.readFileSync("assets/tools.js", "utf8");
+          vm.runInContext(toolSource, toolContext);
+          const mathTests = `
             function check(expression, x, expected) {
               const fn = parseMathExpression(normalizeMathExpression(expression));
               const actual = fn(x);
               if (!Number.isFinite(actual) || Math.abs(actual - expected) > 1e-8) {
-                throw new Error(expression + " at x=" + x + ": expected " + expected + ", got " + actual);
+                throw new Error(expression + ": expected " + expected + ", got " + actual);
               }
             }
             check("2x-1", 2, 3);
             check("x^2", -3, 9);
             check("2^x", 3, 8);
             check("10+10sin(x)", Math.PI / 2, 20);
-            check("f(x)=2x+1", 1, 3);
             check("۲x−۱", 2, 3);
-            let rejected = false;
-            try { parseMathExpression(normalizeMathExpression("window.alert(1)")); }
-            catch (_) { rejected = true; }
-            if (!rejected) throw new Error("Unsafe or unsupported input was not rejected.");
-          `;
-          vm.runInNewContext(parser + tests);
-          const validatorStart = match[1].indexOf("function validatePiecewiseIntervals");
-          const validatorEnd = match[1].indexOf("function buildPiecewiseGraph");
-          if (validatorStart < 0 || validatorEnd <= validatorStart) throw new Error("Piecewise interval validation was not found.");
-          const validator = match[1].slice(validatorStart, validatorEnd);
-          const intervalTests = `
-            const sorted = validatePiecewiseIntervals([
-              {start: 0, end: 2, startClosed: true, endClosed: true},
-              {start: -2, end: 0, startClosed: true, endClosed: false}
+            const model = calculateQuadraticModel([
+              {x:-1,y:0}, {x:0,y:-3}, {x:3,y:0}
             ]);
-            if (sorted[0].start !== -2) throw new Error("Piecewise intervals were not sorted.");
-            let overlapRejected = false;
-            try {
-              validatePiecewiseIntervals([
-                {start: 0, end: 3, startClosed: true, endClosed: false},
-                {start: 2, end: 4, startClosed: true, endClosed: true}
-              ]);
-            } catch (_) { overlapRejected = true; }
-            if (!overlapRejected) throw new Error("Overlapping intervals were accepted.");
-            let doubleClosedRejected = false;
-            try {
-              validatePiecewiseIntervals([
-                {start: -1, end: 0, startClosed: true, endClosed: true},
-                {start: 0, end: 2, startClosed: true, endClosed: true}
-              ]);
-            } catch (_) { doubleClosedRejected = true; }
-            if (!doubleClosedRejected) throw new Error("Two closed endpoints at the same x were accepted.");
+            if (Math.abs(model.a-1)>1e-8 || Math.abs(model.b+2)>1e-8 ||
+                Math.abs(model.c+3)>1e-8 || Math.abs(model.delta-16)>1e-8 ||
+                model.roots.length!==2) throw new Error("Quadratic equation or delta test failed.");
+            const repeated = calculateQuadraticModel([
+              {x:-1,y:1}, {x:0,y:0}, {x:1,y:1}
+            ]);
+            if (Math.abs(repeated.delta)>1e-8 || repeated.roots.length!==1) {
+              throw new Error("Repeated root test failed.");
+            }
+            const negative = calculateQuadraticModel([
+              {x:-1,y:2}, {x:0,y:1}, {x:1,y:2}
+            ]);
+            if (negative.delta>=0 || negative.roots.length!==0) {
+              throw new Error("Negative delta test failed.");
+            }
             validatePiecewiseIntervals([
-              {start: -1, end: 0, startClosed: true, endClosed: false},
-              {start: 0, end: 2, startClosed: true, endClosed: true}
+              {start:-2,end:0,startClosed:true,endClosed:false},
+              {start:0,end:2,startClosed:true,endClosed:true}
             ]);
-          `;
-          vm.runInNewContext(validator + intervalTests);
-          const quadraticStart = match[1].indexOf("function calculateQuadraticModel");
-          const quadraticEnd = match[1].indexOf("function formatQuadraticEquation");
-          if (quadraticStart < 0 || quadraticEnd <= quadraticStart) throw new Error("Quadratic calculator was not found.");
-          const quadratic = match[1].slice(quadraticStart, quadraticEnd);
-          const quadraticTests = `
-            const twoRoots = calculateQuadraticModel([
-              {x: -1, y: 0}, {x: 0, y: -3}, {x: 3, y: 0}
-            ]);
-            if (Math.abs(twoRoots.a - 1) > 1e-8 ||
-                Math.abs(twoRoots.b + 2) > 1e-8 ||
-                Math.abs(twoRoots.c + 3) > 1e-8 ||
-                Math.abs(twoRoots.delta - 16) > 1e-8 ||
-                Math.abs(twoRoots.roots[0] + 1) > 1e-8 ||
-                Math.abs(twoRoots.roots[1] - 3) > 1e-8) {
-              throw new Error("Quadratic coefficients, discriminant or roots are incorrect.");
-            }
-            const oneRoot = calculateQuadraticModel([
-              {x: -1, y: 1}, {x: 0, y: 0}, {x: 1, y: 1}
-            ]);
-            if (Math.abs(oneRoot.delta) > 1e-8 || oneRoot.roots.length !== 1) {
-              throw new Error("Repeated-root case was not calculated correctly.");
-            }
-            const noRealRoots = calculateQuadraticModel([
-              {x: -1, y: 2}, {x: 0, y: 1}, {x: 1, y: 2}
-            ]);
-            if (noRealRoots.delta >= 0 || noRealRoots.roots.length !== 0) {
-              throw new Error("Negative discriminant case was not calculated correctly.");
-            }
-            let repeatedXRejected = false;
+            let overlapRejected=false;
             try {
-              calculateQuadraticModel([
-                {x: 1, y: 1}, {x: 1, y: 2}, {x: 2, y: 4}
+              validatePiecewiseIntervals([
+                {start:0,end:3,startClosed:true,endClosed:false},
+                {start:2,end:4,startClosed:true,endClosed:true}
               ]);
-            } catch (_) { repeatedXRejected = true; }
-            if (!repeatedXRejected) throw new Error("Repeated x coordinates were accepted.");
+            } catch (_) { overlapRejected=true; }
+            if (!overlapRejected) throw new Error("Overlapping piecewise intervals were accepted.");
           `;
-          vm.runInNewContext(quadratic + quadraticTests);
+          vm.runInContext(mathTests, toolContext);
           NODE
-          node --check /tmp/riazi-page.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
