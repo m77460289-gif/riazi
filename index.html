@@ -185,9 +185,9 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
         </article>
         <article class="card">
           <h3>قانون تابع هزینه</h3>
-          <div class="formula">f(x) =<br>0 &nbsp;&nbsp; اگر 0 ≤ x &lt; 10<br>5x &nbsp;&nbsp; اگر 10 ≤ x &lt; 100<br>12x &nbsp;&nbsp; اگر 100 ≤ x ≤ 500</div>
+          <div class="formula">f(x) =<br>0 &nbsp;&nbsp; اگر 0 ≤ x &lt; 10<br>50x &nbsp;&nbsp; اگر 10 ≤ x &lt; 100<br>120x &nbsp;&nbsp; اگر 100 ≤ x ≤ 500</div>
           <p>دامنه این مدل [۰،۵۰۰] است. x میزان مصرف و f(x) هزینه فرضی برحسب تومان است.</p>
-          <div class="table-wrap"><table><thead><tr><th>مصرف x</th><th>هزینه f(x)</th></tr></thead><tbody><tr><td>۵</td><td>۰</td></tr><tr><td>۷۰</td><td>۳۵۰</td></tr><tr><td>۱۰۰</td><td>۱۲۰۰</td></tr><tr><td>۲۰۰</td><td>۲۴۰۰</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>مصرف x</th><th>هزینه f(x)</th></tr></thead><tbody><tr><td>۵</td><td>۰</td></tr><tr><td>۷۰</td><td>۳۵۰۰</td></tr><tr><td>۱۰۰</td><td>۱۲۰۰۰</td></tr><tr><td>۲۰۰</td><td>۲۴۰۰۰</td></tr></tbody></table></div>
           <p style="font-size:11px;color:var(--muted)">مقادیر جدول مستقیماً از ضابطه آموزشی بالا محاسبه شده‌اند؛ این تعرفه نمونه درسی است، نه تعرفه واقعی برق.</p>
         </article>
       </div>
@@ -197,7 +197,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
         <div class="control">
           <div class="control-row"><label for="usage">مصرف برق (x)</label><b id="usage-value">۷۰</b></div>
           <input id="usage" type="range" min="0" max="500" step="1" value="70">
-          <div class="result" id="usage-result">۳۵۰ تومان <small>ضابطه دوم: 5x</small></div>
+          <div class="result" id="usage-result">۳۵۰۰ تومان <small>ضابطه دوم: 50x</small></div>
         </div>
       </article>
       <div class="quiz-area" data-quiz-group="piecewise"></div>
@@ -347,8 +347,8 @@ makeGraph("graph-decay",x=>Math.pow(1/3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
 function updateUsage(){
   const x=Number(document.getElementById("usage").value); let y,rule;
   if(x<10){y=0;rule="ضابطه اول: 0";}
-  else if(x<100){y=5*x;rule="ضابطه دوم: 5x";}
-  else{y=12*x;rule="ضابطه سوم: 12x";}
+  else if(x<100){y=50*x;rule="ضابطه دوم: 50x";}
+  else{y=120*x;rule="ضابطه سوم: 120x";}
   document.getElementById("usage-value").textContent=fa.format(x);
   document.getElementById("usage-result").innerHTML=fa.format(y)+" تومان <small>"+rule+"</small>";
 }
@@ -380,9 +380,9 @@ review:[
  {level:"چالشی",q:"در دامنه {−1,1,3} برای f(x)=2x−1 چند نقطه روی نمودار داریم؟",a:["یک نقطه","دو نقطه","سه نقطه"],correct:2,why:"هر سه عدد عضو دامنه‌اند و هر ورودی دقیقاً یک خروجی دارد؛ پس سه نقطه داریم."}
 ],
 piecewise:[
- {level:"آسان",q:"اگر 0≤x<10 باشد، هزینه طبق مدل آموزشی برق چقدر است؟",a:["۰","5x","12x"],correct:0,why:"در بازه اول مصرف رایگان است و ضابطه برابر صفر است."},
- {level:"متوسط",q:"برای x=70 کدام ضابطه را انتخاب می‌کنیم؟",a:["۰","5x","12x"],correct:1,why:"عدد ۷۰ در بازه 10≤x<100 قرار دارد؛ پس ضابطه دوم انتخاب می‌شود."},
- {level:"چالشی",q:"طبق مدل، f(100) کدام مقدار است؟",a:["۵۰۰","۱۰۰۰","۱۲۰۰"],correct:2,why:"عدد ۱۰۰ در بازه سوم قرار می‌گیرد؛ f(100)=12×100=1200."}
+ {level:"آسان",q:"اگر 0≤x<10 باشد، هزینه طبق مدل آموزشی برق چقدر است؟",a:["۰","50x","120x"],correct:0,why:"در بازه اول مصرف رایگان است و ضابطه برابر صفر است."},
+ {level:"متوسط",q:"برای x=70 کدام ضابطه را انتخاب می‌کنیم؟",a:["۰","50x","120x"],correct:1,why:"عدد ۷۰ در بازه 10≤x<100 قرار دارد؛ پس ضابطه دوم انتخاب می‌شود."},
+ {level:"چالشی",q:"طبق مدل، f(100) کدام مقدار است؟",a:["۵۰۰۰","۱۰۰۰۰","۱۲۰۰۰"],correct:2,why:"عدد ۱۰۰ در بازه سوم قرار می‌گیرد؛ f(100)=120×100=12000."}
 ],
 trig:[
  {level:"آسان",q:"در تابع h(x)=10+10sin(x)، زاویه x با چه واحدی در نظر گرفته می‌شود؟",a:["درجه","رادیان","متر"],correct:1,why:"در این پودمان، متغیر تابع مثلثاتی طبق قرارداد برحسب رادیان است."},
