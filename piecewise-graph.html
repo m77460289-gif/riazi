@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="برای هر ضابطه فرمول و ابتدا و انتهای بازه را تعیین کن.">
+  <title>رسم تابع چندضابطه‌ای | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html">تابع ثابت و خطی</a><a href="piecewise.html">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html">نمایی</a><a href="tools.html" class="active" aria-current="page">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">ابزار ۴ · تابع چندضابطه‌ای</div>
+        <h1>رسم تابع چندضابطه‌ای</h1>
+        <p>برای هر ضابطه فرمول و ابتدا و انتهای بازه را تعیین کن.</p>
+        <p><a class="back-link" href="tools.html">← بازگشت به ابزارها</a></p>
+      </div>
+    </header>
+    <div class="tool-single"><article class="card piecewise-tool">
+        <h3>رسم تابع چندضابطه‌ای</h3>
+        <p>برای هر ضابطه، فرمول و ابتدا و انتهای بازه را بنویس. تیک هر سر بازه یعنی آن نقطه در دامنه قرار دارد.</p>
+        <div class="piecewise-editors no-print">
+          <div class="piece-editor">
+            <h4>ضابطه اول</h4>
+            <label class="lab-field" for="piece-1-expression">فرمول</label>
+            <input id="piece-1-expression" type="text" value="2x+1" maxlength="80" dir="ltr" spellcheck="false">
+            <div class="lab-input-row">
+              <label class="lab-field" for="piece-1-start">ابتدای بازه x</label>
+              <input id="piece-1-start" type="number" value="-4" min="-100" max="100" step="any">
+              <label class="lab-field" for="piece-1-end">انتهای بازه x</label>
+              <input id="piece-1-end" type="number" value="0" min="-100" max="100" step="any">
+            </div>
+            <div class="piece-endpoints">
+              <label><input id="piece-1-start-closed" type="checkbox" checked> ابتدای بسته</label>
+              <label><input id="piece-1-end-closed" type="checkbox"> انتهای بسته</label>
+            </div>
+          </div>
+          <div class="piece-editor">
+            <h4>ضابطه دوم</h4>
+            <label class="lab-field" for="piece-2-expression">فرمول</label>
+            <input id="piece-2-expression" type="text" value="x-1" maxlength="80" dir="ltr" spellcheck="false">
+            <div class="lab-input-row">
+              <label class="lab-field" for="piece-2-start">ابتدای بازه x</label>
+              <input id="piece-2-start" type="number" value="0" min="-100" max="100" step="any">
+              <label class="lab-field" for="piece-2-end">انتهای بازه x</label>
+              <input id="piece-2-end" type="number" value="4" min="-100" max="100" step="any">
+            </div>
+            <div class="piece-endpoints">
+              <label><input id="piece-2-start-closed" type="checkbox" checked> ابتدای بسته</label>
+              <label><input id="piece-2-end-closed" type="checkbox" checked> انتهای بسته</label>
+            </div>
+          </div>
+          <div class="piece-editor piece-editor-extra">
+            <h4><label><input id="piece-3-enabled" type="checkbox"> استفاده از ضابطه سوم</label></h4>
+            <label class="lab-field" for="piece-3-expression">فرمول</label>
+            <input id="piece-3-expression" type="text" value="3x" maxlength="80" dir="ltr" spellcheck="false" disabled>
+            <div class="lab-input-row">
+              <label class="lab-field" for="piece-3-start">ابتدای بازه x</label>
+              <input id="piece-3-start" type="number" value="4" min="-100" max="100" step="any" disabled>
+              <label class="lab-field" for="piece-3-end">انتهای بازه x</label>
+              <input id="piece-3-end" type="number" value="6" min="-100" max="100" step="any" disabled>
+            </div>
+            <div class="piece-endpoints">
+              <label><input id="piece-3-start-closed" type="checkbox" checked disabled> ابتدای بسته</label>
+              <label><input id="piece-3-end-closed" type="checkbox" checked disabled> انتهای بسته</label>
+            </div>
+          </div>
+          <button class="lab-button" id="draw-piecewise" type="button">رسم نمودار چندضابطه‌ای</button>
+          <p class="lab-status" id="piecewise-error" role="status" aria-live="polite"></p>
+        </div>
+        <div class="lab-graph" id="piecewise-user-graph" aria-label="نمودار تابع چندضابطه‌ای"></div>
+        <div class="piecewise-legend">
+          <span><i class="endpoint-demo closed"></i> نقطه بسته</span>
+          <span><i class="endpoint-demo open"></i> نقطه باز</span>
+        </div>
+      </article></div>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
