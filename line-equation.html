@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="دو نقطه از خط را روی صفحه انتخاب کن یا مختصات را وارد کن.">
+  <title>به‌دست‌آوردن معادله خط | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html">تابع ثابت و خطی</a><a href="piecewise.html">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html">نمایی</a><a href="tools.html" class="active" aria-current="page">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">ابزار ۲ · معادله خط</div>
+        <h1>به‌دست‌آوردن معادله خط</h1>
+        <p>دو نقطه از خط را روی صفحه انتخاب کن یا مختصات را وارد کن.</p>
+        <p><a class="back-link" href="tools.html">← بازگشت به ابزارها</a></p>
+      </div>
+    </header>
+    <div class="tool-single"><article class="card">
+          <h3>نمودار ← معادله خط</h3>
+          <p>روی شبکه دو نقطه از خط کلیک کن؛ یا مختصات آن‌ها را در کادرها بنویس.</p>
+          <div class="lab-graph pick-graph" id="line-picker" aria-label="صفحه مختصات برای انتخاب دو نقطه"></div>
+          <div class="lab-input-row">
+            <label class="lab-field" for="line-x1">x نقطه اول
+              <input id="line-x1" type="number" value="-1" step="any">
+            </label>
+            <label class="lab-field" for="line-y1">y نقطه اول
+              <input id="line-y1" type="number" value="0" step="any">
+            </label>
+            <label class="lab-field" for="line-x2">x نقطه دوم
+              <input id="line-x2" type="number" value="2" step="any">
+            </label>
+            <label class="lab-field" for="line-y2">y نقطه دوم
+              <input id="line-y2" type="number" value="3" step="any">
+            </label>
+          </div>
+          <button class="lab-button" id="solve-line" type="button">پیدا کردن معادله</button>
+          <button class="lab-button secondary" id="reset-line" type="button">پاک کردن و انتخاب دوباره</button>
+          <div id="line-result" aria-live="polite">
+            <div class="lab-equation">y = x + 1</div>
+          </div>
+        </article></div>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
