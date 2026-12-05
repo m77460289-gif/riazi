@@ -56,6 +56,38 @@ jobs:
             if (!rejected) throw new Error("Unsafe or unsupported input was not rejected.");
           `;
           vm.runInNewContext(parser + tests);
+          const validatorStart = match[1].indexOf("function validatePiecewiseIntervals");
+          const validatorEnd = match[1].indexOf("function buildPiecewiseGraph");
+          if (validatorStart < 0 || validatorEnd <= validatorStart) throw new Error("Piecewise interval validation was not found.");
+          const validator = match[1].slice(validatorStart, validatorEnd);
+          const intervalTests = `
+            const sorted = validatePiecewiseIntervals([
+              {start: 0, end: 2, startClosed: true, endClosed: true},
+              {start: -2, end: 0, startClosed: true, endClosed: false}
+            ]);
+            if (sorted[0].start !== -2) throw new Error("Piecewise intervals were not sorted.");
+            let overlapRejected = false;
+            try {
+              validatePiecewiseIntervals([
+                {start: 0, end: 3, startClosed: true, endClosed: false},
+                {start: 2, end: 4, startClosed: true, endClosed: true}
+              ]);
+            } catch (_) { overlapRejected = true; }
+            if (!overlapRejected) throw new Error("Overlapping intervals were accepted.");
+            let doubleClosedRejected = false;
+            try {
+              validatePiecewiseIntervals([
+                {start: -1, end: 0, startClosed: true, endClosed: true},
+                {start: 0, end: 2, startClosed: true, endClosed: true}
+              ]);
+            } catch (_) { doubleClosedRejected = true; }
+            if (!doubleClosedRejected) throw new Error("Two closed endpoints at the same x were accepted.");
+            validatePiecewiseIntervals([
+              {start: -1, end: 0, startClosed: true, endClosed: false},
+              {start: 0, end: 2, startClosed: true, endClosed: true}
+            ]);
+          `;
+          vm.runInNewContext(validator + intervalTests);
           NODE
           node --check /tmp/riazi-page.js
       - name: Upload site
