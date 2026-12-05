@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="تعریف تابع، دامنه و برد، تابع ثابت، شیب و معادله خط.">
+  <title>تابع ثابت و تابع خطی | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/lesson.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html" class="active" aria-current="page">تابع ثابت و خطی</a><a href="piecewise.html">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html">نمایی</a><a href="tools.html">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">درس ۱ · پودمان اول</div>
+        <h1>تابع ثابت و تابع خطی</h1>
+        <p>تعریف تابع، دامنه و برد، تابع ثابت، شیب و معادله خط.</p>
+        
+      </div>
+    </header>
+    <div class="content-section"><div class="grid-2">
+        <article class="card">
+          <h3>تابع چیست؟</h3>
+          <p>تابع رابطه‌ای است که به هر عضو دامنه دقیقاً یک مقدار از مجموعه مقصد نسبت می‌دهد. برای هر ورودی مجاز، فقط یک خروجی داریم.</p>
+          <div class="callout">دامنه: ورودی‌های مجاز تابع · برد: خروجی‌هایی که تابع واقعاً تولید می‌کند.</div>
+          <h3>تابع ثابت</h3><p>خروجی تابع برای تمام ورودی‌های مجاز یک عدد ثابت است.</p>
+          <div class="formula">f(x) = 5</div>
+          <div class="graph-wrap"><div id="graph-constant"></div><div class="graph-caption">نمودار تابع ثابت؛ خطی موازی محور x است.</div></div>
+          <h3 style="margin-top:18px">مثال: F(m)=5</h3>
+          <div class="table-wrap"><table><thead><tr><th>دامنه</th><th>شکل نمودار</th><th>وضعیت مرزها</th></tr></thead><tbody>
+          <tr><td>(۰،۲)</td><td>قطعه افقی y=5</td><td>هر دو سر باز</td></tr>
+          <tr><td>[−۱،۱]</td><td>قطعه افقی y=5</td><td>هر دو سر بسته</td></tr>
+          <tr><td>[۰،+∞)</td><td>نیم‌خط y=5 به راست</td><td>صفر بسته</td></tr>
+          <tr><td>{−۱،۰،۲}</td><td>سه نقطه (−۱،۵)، (۰،۵)، (۲،۵)</td><td>فقط نقاط جدا</td></tr>
+          </tbody></table></div>
+        </article>
+        <article class="card">
+          <h3>تابع خطی و شیب</h3>
+          <p>برای تعیین معادله خط، دو نقطه از آن کافی است. شیب، میزان تغییر y به ازای تغییر x را نشان می‌دهد.</p>
+          <div class="formula">m = (y₂ − y₁) / (x₂ − x₁)</div>
+          <div class="formula">y − y₁ = m(x − x₁)</div>
+          <p><b>مثال:</b> خطی که از A(−1,0) و B(2,3) می‌گذرد.</p>
+          <ol class="steps"><li>شیب: m = (3−0) ÷ (2−(−1)) = 1</li><li>جای‌گذاری A: y−0 = 1(x+1)</li><li>معادله: y = x+1</li></ol>
+          <div class="graph-wrap"><div id="graph-linear"></div><div class="graph-caption">نمودار معادله y = x + 1</div></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>رسم f(x)=2x−1 برای دامنه‌های مختلف</h3>
+        <p>قانون تابع ثابت است؛ فقط دامنه تغییر می‌کند. در بازه باز، نقطه انتهایی توخالی و در بازه بسته، نقطه انتهایی توپر است. برای دامنه مجموعه‌ای، فقط نقاط متناظر را رسم می‌کنیم.</p>
+        <div class="grid-3">
+          <div><div class="formula">−1 &lt; x ≤ 2</div><p>بازه از −۱ باز تا ۲ بسته است.</p></div>
+          <div><div class="formula">x ≤ 0</div><p>از سمت چپ تا صفر ادامه دارد و صفر بسته است.</p></div>
+          <div><div class="formula">{−1,1,3}</div><p>فقط سه ورودی مشخص مجازند.</p></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>دامنه</th><th>محاسبه خروجی</th><th>نقاط نمودار</th></tr></thead><tbody>
+        <tr><td>(−۱،۲]</td><td>f(−۱)=−۳ ، f(۲)=۳</td><td>(−۱،−۳) باز؛ (۲،۳) بسته</td></tr>
+        <tr><td>(−∞،۰]</td><td>f(۰)=−۱</td><td>(۰،−۱) بسته؛ امتداد به چپ</td></tr>
+        <tr><td>{−۱،۱،۳}</td><td>f(−۱)=−۳ ، f(۱)=۱ ، f(۳)=۵</td><td>سه نقطه جداگانه</td></tr>
+        </tbody></table></div>
+      </article>
+      <div class="quiz-area" data-quiz-group="review"></div></div><p class="source-note">منبع: کتاب ریاضی (۳)، پودمان اول.</p>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
