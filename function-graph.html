@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="فرمول تابع و دامنه را وارد کن تا نمودار و جدول مقدارها نمایش داده شود.">
+  <title>رسم نمودار تابع | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/tools.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html">تابع ثابت و خطی</a><a href="piecewise.html">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html">نمایی</a><a href="tools.html" class="active" aria-current="page">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">ابزار ۱ · رسم تابع</div>
+        <h1>رسم نمودار تابع</h1>
+        <p>فرمول تابع و دامنه را وارد کن تا نمودار و جدول مقدارها نمایش داده شود.</p>
+        <p><a class="back-link" href="tools.html">← بازگشت به ابزارها</a></p>
+      </div>
+    </header>
+    <div class="tool-single"><article class="card">
+          <h3>تابع ← نمودار</h3>
+          <label class="lab-field" for="function-expression">تابع برحسب x
+            <input id="function-expression" type="text" value="2x-1" maxlength="80" autocomplete="off" spellcheck="false" dir="ltr">
+          </label>
+          <div class="lab-input-row">
+            <label class="lab-field" for="function-xmin">ابتدای دامنه x
+              <input id="function-xmin" type="number" value="-5" min="-100" max="100" step="any">
+            </label>
+            <label class="lab-field" for="function-xmax">انتهای دامنه x
+              <input id="function-xmax" type="number" value="5" min="-100" max="100" step="any">
+            </label>
+          </div>
+          <button class="lab-button" id="draw-function" type="button">رسم نمودار</button>
+          <p class="lab-status" id="function-error" role="status" aria-live="polite"></p>
+          <div class="lab-graph" id="function-graph" aria-label="نمودار تابع واردشده"></div>
+          <div class="table-wrap" id="function-values"></div>
+          <p class="lab-hint">نمونه‌های قابل ورود: 2x-1 ، x^2 ، 2^x ، 10+10sin(x)</p>
+        </article></div>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
