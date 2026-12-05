@@ -8,30 +8,30 @@
 <style>
 :root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#293653;--text:#edf2ff;--muted:#a8b4cf;--cyan:#65d5e8;--purple:#a78bfa;--lime:#b8e986;--orange:#ffbd69;--danger:#ff8585;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.25)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{margin:0;background:radial-gradient(circle at 12% 5%,#182a46 0,transparent 27%),radial-gradient(circle at 90% 30%,#211c46 0,transparent 24%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:92px}
+body{width:100%;max-width:100%;overflow-x:hidden;margin:0;background:radial-gradient(circle at 12% 5%,#182a46 0,transparent 27%),radial-gradient(circle at 90% 30%,#211c46 0,transparent 24%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px max(20px,calc((100vw - 1380px)/2));background:rgba(11,16,32,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;min-width:0;padding:13px max(20px,calc((100vw - 1380px)/2));background:rgba(11,16,32,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;font-weight:800}
 .brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#101729;font-size:20px}
 .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
 .top-actions{display:flex;align-items:center;gap:9px}
 .pill{padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}
-.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;padding:28px 22px 70px}
-.sidebar{position:sticky;top:86px;align-self:start;background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.layout{width:100%;max-width:1380px;min-width:0;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;padding:28px 22px 70px}
+.sidebar{width:100%;min-width:0;position:sticky;top:86px;align-self:start;background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
 .sidebar-title{font-size:12px;color:var(--muted);margin:0 10px 12px}
 .nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#c3cde2;font-size:13px;transition:.2s;margin:3px 0}
 .nav-link:hover,.nav-link.active{background:#23304d;color:#fff}
 .nav-link span{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#2b3a5b;color:var(--cyan);font-size:12px}
 .sidebar-note{margin-top:18px;padding:13px;border-radius:14px;background:#1b2944;color:var(--muted);font-size:12px}
-main{min-width:0}
-.hero{position:relative;overflow:hidden;min-height:350px;padding:42px;border:1px solid #34425f;border-radius:28px;background:linear-gradient(115deg,rgba(27,43,71,.97),rgba(35,29,72,.94));box-shadow:var(--shadow)}
+main{width:100%;min-width:0}
+.hero{position:relative;width:100%;min-width:0;overflow:hidden;min-height:350px;padding:42px;border:1px solid #34425f;border-radius:28px;background:linear-gradient(115deg,rgba(27,43,71,.97),rgba(35,29,72,.94));box-shadow:var(--shadow)}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
 .hero:before{width:300px;height:300px;left:-60px;top:-100px;background:radial-gradient(circle,rgba(101,213,232,.25),transparent 68%)}
 .hero:after{width:250px;height:250px;right:40%;bottom:-160px;background:radial-gradient(circle,rgba(167,139,250,.22),transparent 70%)}
-.hero-content{position:relative;z-index:1;max-width:720px}
+.hero-content{position:relative;z-index:1;width:100%;max-width:720px;min-width:0}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.2px}
 .eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
 h1{font-size:clamp(28px,4.2vw,48px);line-height:1.45;margin:12px 0 10px}
@@ -46,7 +46,7 @@ h1{font-size:clamp(28px,4.2vw,48px);line-height:1.45;margin:12px 0 10px}
 .hero-orbit:before{inset:25px}.hero-orbit:after{inset:55px}
 .hero-orbit b{position:absolute;top:15px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 30px}
 .metric{padding:16px;background:rgba(18,26,45,.88);border:1px solid var(--line);border-radius:16px}
 .metric strong{display:block;font-size:22px;color:var(--cyan)}
 .metric span{font-size:12px;color:var(--muted)}
@@ -55,13 +55,13 @@ h1{font-size:clamp(28px,4.2vw,48px);line-height:1.45;margin:12px 0 10px}
 .section-head h2{margin:0;font-size:23px}
 .section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .section-tag{white-space:nowrap;color:var(--cyan);font-size:11px;border:1px solid #345168;border-radius:99px;padding:5px 10px}
-.card{background:rgba(18,26,45,.88);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.card{min-width:0;background:rgba(18,26,45,.88);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
 .card h3{margin:0 0 9px;font-size:17px}
 .card p{color:#c1cce0;margin:8px 0}
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:12px}
 .callout{padding:13px 15px;border-right:3px solid var(--cyan);background:#17243c;border-radius:12px;color:#dbe6fa;margin:12px 0}
-.formula{direction:ltr;unicode-bidi:isolate;text-align:center;padding:13px;margin:12px 0;background:#0d1628;border:1px solid #2d3d5d;border-radius:13px;color:#fff;font-size:19px;font-weight:700;letter-spacing:.3px}
+.formula{max-width:100%;min-width:0;overflow-x:auto;direction:ltr;unicode-bidi:isolate;text-align:center;padding:13px;margin:12px 0;background:#0d1628;border:1px solid #2d3d5d;border-radius:13px;color:#fff;font-size:19px;font-weight:700;letter-spacing:.3px}
 .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
 .steps li{counter-increment:step;position:relative;padding:8px 42px 8px 0;color:#c5d0e3}
 .steps li:before{content:counter(step);position:absolute;right:0;top:9px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#263958;color:var(--cyan);font-size:12px;font-weight:bold}
@@ -84,7 +84,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
 .control-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
 .result{font-size:22px;color:var(--lime);font-weight:800;margin-top:8px}
 .result small{font-size:12px;color:var(--muted);font-weight:500}
-.quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:12px;margin-top:15px}
 .quiz{padding:16px;border-radius:15px;background:#101a2e;border:1px solid var(--line)}
 .level{font-size:10px;color:var(--cyan);display:inline-block;padding:3px 8px;border-radius:99px;background:#1d3048;margin-bottom:7px}
 .quiz h4{font-size:13px;margin:3px 0 10px;line-height:1.8}
@@ -101,44 +101,35 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
 .present-step b{display:block;color:var(--cyan);font-size:12px;margin-bottom:5px}
 .present-step span{font-size:12px;color:var(--muted)}
 .footer{text-align:center;color:#7f8eaa;font-size:11px;margin:32px 0 10px}
-@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:10px}.sidebar-title,.sidebar-note{display:none}.nav-link{font-size:11px;padding:7px 9px}.nav-link span{width:20px;height:20px}.hero-orbit{opacity:.45;left:-20px}}
-@media(max-width:700px){.layout{padding:16px 12px 45px;gap:12px}.topbar{padding:10px 14px}.pill{display:none}.hero{padding:28px 22px;min-height:300px}.hero-orbit{width:120px;height:120px;top:auto;bottom:-20px;left:-15px}.hero-orbit:before{inset:15px}.hero-orbit:after{inset:32px}.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:18px}.metric span{font-size:10px}.grid-2,.grid-3,.quiz-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.steps-list{grid-template-columns:repeat(2,1fr)}.card{padding:17px}.section-head h2{font-size:20px}}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:4px;padding:10px}.sidebar-title,.sidebar-note{display:none}.nav-link{min-width:0;font-size:12px;padding:8px 9px;margin:0;overflow-wrap:anywhere}.nav-link span{width:20px;height:20px;flex:0 0 20px}.hero-orbit{opacity:.25;left:-20px}}
+@media(max-width:700px){.layout{width:100%;padding:14px 12px 36px;gap:12px}.topbar{padding:10px 14px}.top-actions{display:none}.brand{gap:9px}.brand-mark{width:36px;height:36px;flex:0 0 36px}.brand small{font-size:10px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.nav-link{font-size:11px;padding:7px 8px}.hero{padding:24px 18px;min-height:250px}.hero-orbit{width:110px;height:110px;top:auto;bottom:-25px;left:-22px;opacity:.16}.hero-orbit:before{inset:14px}.hero-orbit:after{inset:30px}.hero-content{max-width:none}.hero h1{font-size:clamp(25px,7vw,34px);line-height:1.55}.hero p{font-size:13px;overflow-wrap:anywhere}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{width:100%}.grid-2,.grid-3,.quiz-grid{grid-template-columns:minmax(0,1fr)}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.card{padding:16px}.section-head h2{font-size:20px}.formula{font-size:16px;padding:10px}.graph-wrap{max-width:100%;overflow:hidden}.table-wrap{max-width:100%}.metric{padding:11px}.metric strong{font-size:18px}.metric span{font-size:10px}}
+@media(max-width:380px){.layout{padding-right:9px;padding-left:9px}.sidebar{grid-template-columns:minmax(0,1fr)}.hero{padding:20px 15px}.section-head h2{font-size:18px}.formula{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="brand-mark">ƒ</span><span>ریاضی در زندگی<small>ریاضی ۳ · پایه دوازدهم فنی‌وحرفه‌ای</small></span></a>
-  <div class="top-actions"><span class="pill">پودمان اول · کاربرد برخی تابع‌ها در زندگی</span><a class="btn btn-secondary" href="#presentation">راهنمای ارائه</a></div>
 </header>
 <div class="layout">
   <aside class="sidebar" aria-label="فهرست درس‌ها">
-    <p class="sidebar-title">مسیر یادگیری</p>
-    <a class="nav-link active" href="#home"><span>۰</span>شروع پروژه</a>
-    <a class="nav-link" href="#review"><span>۱</span>مرور تابع و خط</a>
+    <p class="sidebar-title">فهرست درس‌ها</p>
+    <a class="nav-link active" href="#home"><span>۰</span>عنوان</a>
+    <a class="nav-link" href="#review"><span>۱</span>تابع ثابت و خطی</a>
     <a class="nav-link" href="#piecewise"><span>۲</span>تابع چندضابطه‌ای</a>
     <a class="nav-link" href="#trig"><span>۳</span>تابع مثلثاتی</a>
     <a class="nav-link" href="#exponential"><span>۴</span>تابع نمایی</a>
-    <a class="nav-link" href="#challenge"><span>۵</span>فعالیت تکمیلی</a>
-    <a class="nav-link" href="#presentation"><span>۶</span>ارائه و ارزشیابی</a>
-    <div class="sidebar-note">روش این پروژه: مفهوم ← مثال حل‌شده ← نمودار/کاربرد ← آزمون همان درس</div>
   </aside>
   <main>
     <section class="hero" id="home">
       <div class="hero-orbit"><b></b></div>
       <div class="hero-content">
-        <span class="eyebrow">پروژه تعاملی آموزش ریاضی</span>
-        <h1>تابع‌ها فقط فرمول نیستند؛<br>مدل زندگی‌اند.</h1>
-        <p>از هزینه پلکانی برق تا حرکت چرخ‌وفلک و رشد جمعیت؛ در این پروژه سه نوع تابع پودمان اول را با مثال، نمودار، محاسبه‌گر و آزمون تمرین می‌کنیم.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#review">شروع یادگیری</a><a class="btn btn-secondary" href="#challenge">رفتن به فعالیت عملی</a></div>
+        <span class="eyebrow">پودمان اول · ریاضی (۳)</span>
+        <h1>کاربرد برخی تابع‌ها در زندگی</h1>
+        <p>در این درس، تابع ثابت و خطی، تابع چندضابطه‌ای، تابع مثلثاتی و تابع نمایی را با مثال، نمودار و تمرین بررسی می‌کنیم.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#review">رفتن به درس اول</a></div>
       </div>
     </section>
-    <div class="metrics">
-      <div class="metric"><strong>۳</strong><span>موضوع اصلی پودمان</span></div>
-      <div class="metric"><strong>۹+</strong><span>پرسش تمرینی در سه سطح</span></div>
-      <div class="metric"><strong>۳</strong><span>مدل واقعی و محاسبه‌گر</span></div>
-    </div>
-
     <section class="section" id="review">
       <div class="section-head"><div><h2>۱. مرور: تابع، تابع ثابت و تابع خطی</h2><p>پیش‌نیازهایی که در جزوه کلاس آمده‌اند.</p></div><span class="section-tag">پایه حل تمرین‌ها</span></div>
       <div class="grid-2">
@@ -262,8 +253,8 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
         <article class="card">
           <h3>مقایسه دو رفتار</h3>
           <div class="grid-2">
-            <div><div class="formula">y = 3ˣ</div><div id="graph-growth" class="graph-wrap"></div><p style="font-size:11px">پایه بزرگ‌تر از ۱؛ رشد</p></div>
-            <div><div class="formula">y = (۱/۳)ˣ</div><div id="graph-decay" class="graph-wrap"></div><p style="font-size:11px">پایه بین صفر و ۱؛ کاهش</p></div>
+            <div><div class="formula">y = 2ˣ</div><div id="graph-growth" class="graph-wrap"></div><p style="font-size:11px">پایه بزرگ‌تر از ۱؛ رشد</p></div>
+            <div><div class="formula">y = (۱/۲)ˣ</div><div id="graph-decay" class="graph-wrap"></div><p style="font-size:11px">پایه بین صفر و ۱؛ کاهش</p></div>
           </div>
         </article>
       </div>
@@ -290,45 +281,12 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
       <div class="quiz-area" data-quiz-group="exponential"></div>
     </section>
 
-    <section class="section" id="challenge">
-      <div class="section-head"><div><h2>۵. یک تمرین ساده از زندگی روزمره</h2><p>با یک تابع ساده، مقدار هزینه را حساب می‌کنیم.</p></div><span class="section-tag">پروژه عملکردی</span></div>
-      <article class="card">
-        <h3>مثال: هزینه استفاده از یک سرویس</h3>
-        <p>فرض کن هر ساعت استفاده از یک سرویس ۲ هزار تومان هزینه دارد. اگر ۳ ساعت از آن استفاده کنیم، هزینه چقدر می‌شود؟</p>
-        <p><b>متغیر مستقل:</b> x = تعداد ساعت استفاده</p>
-        <p><b>متغیر وابسته:</b> C(x) = هزینه به هزار تومان</p>
-        <div class="formula">C(x) = 2x</div>
-        <ol class="steps"><li>فرمول را می‌نویسیم: C(x)=2x.</li><li>عدد ۳ را به جای x قرار می‌دهیم: C(3)=2×3.</li><li>جواب: C(3)=6، یعنی ۶ هزار تومان.</li></ol>
-      </article>
-    </section>
-
-    <section class="section" id="presentation">
-      <div class="section-head"><div><h2>۶. چطور پروژه را ارائه کنی؟</h2><p>ترتیب کوتاه و منظم برای دفاع جلوی معلم.</p></div><span class="section-tag">راهنمای دفاع</span></div>
-      <div class="card">
-        <div class="steps-list">
-          <div class="present-step"><b>۱. معرفی مسئله</b><span>بگو تابع‌ها برای توصیف رابطه بین دو کمیت در زندگی استفاده می‌شوند.</span></div>
-          <div class="present-step"><b>۲. معرفی متغیرها</b><span>ورودی، خروجی و دامنه هر مدل را مشخص کن.</span></div>
-          <div class="present-step"><b>۳. ساخت و حل تابع</b><span>قانون تابع را بنویس، مقدارگذاری کن و نمودار را توضیح بده.</span></div>
-          <div class="present-step"><b>۴. تحلیل نتیجه</b><span>نتیجه عددی را با زبان ساده تفسیر کن و محدودیت مدل را بگو.</span></div>
-        </div>
-        <h3 style="margin-top:22px">متن پیشنهادی شروع ارائه</h3>
-        <p>«موضوع پروژه من کاربرد تابع‌ها در زندگی است. در این پروژه سه مدل را بررسی کرده‌ام: هزینه پلکانی که با تابع چندضابطه‌ای نمایش داده می‌شود، ارتفاع کابین چرخ‌وفلک که رفتار مثلثاتی دارد و رشد یا کاهش درصدی که با تابع نمایی مدل می‌شود. در هر بخش ابتدا متغیرها را مشخص کرده‌ام، سپس قانون تابع و نتیجه را به دست آورده‌ام.»</p>
-        <h3 style="margin-top:20px">چک‌لیست پیش از تحویل</h3>
-        <label style="display:block;margin:7px 0"><input type="checkbox"> تعریف متغیرهای مستقل و وابسته را توضیح می‌دهم.</label>
-        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم هر سه نوع تابع را با مثال توضیح بدهم.</label>
-        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم نمودارها و دامنه‌ها را بخوانم.</label>
-        <label style="display:block;margin:7px 0"><input type="checkbox"> یک مثال را بدون نگاه کردن به جواب حل می‌کنم.</label>
-        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم توضیح بدهم مدل چه محدودیت‌هایی دارد.</label>
-      </div>
-    </section>
-    <div class="source-note">منبع آموزشی اصلی: کتاب «ریاضی (۳)»، پایه دوازدهم شاخه فنی‌وحرفه‌ای، کد ۲۱۲۱۲۱، پودمان اول «کاربرد برخی تابع‌ها در زندگی»؛ سازمان پژوهش و برنامه‌ریزی آموزشی. مثال‌های تعرفه برق، چرخ‌وفلک، رشد جمعیت و استهلاک بر اساس مفاهیم و نمونه‌های همان پودمان بازنویسی و آموزشی‌سازی شده‌اند. سناریوی سرویس دیجیتال، فعالیت تکمیلیِ تألیفی پروژه است.</div>
-    <footer class="footer">پروژه آموزشی ریاضی · نسخه اولیه ارائه · ساخته‌شده با HTML، CSS و JavaScript خالص</footer>
+    <div class="source-note">منبع: کتاب «ریاضی (۳)»، پایه دوازدهم فنی‌وحرفه‌ای، کد ۲۱۲۱۲۱، پودمان اول: «کاربرد برخی تابع‌ها در زندگی».</div>
   </main>
 </div>
 <script>
 "use strict";
 const fa = new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
-const en = n => Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
 function makeGraph(elId,fn,options){
   const root=document.getElementById(elId); if(!root)return;
   const o=Object.assign({xmin:-3,xmax:3,ymin:-2,ymax:6,steps:6,caption:""},options||{});
