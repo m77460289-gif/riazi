@@ -225,9 +225,9 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
       <div class="grid-2">
         <article class="card">
           <h3>از چرخ‌وفلک تا تابع سینوس</h3>
-          <p>ارتفاع کابین چرخ‌وفلک با زاویه چرخش تغییر می‌کند. در نمونه کتاب، شعاع چرخ‌وفلک ۱۰ متر و ارتفاع مرکز آن از زمین ۱۰ متر است.</p>
+          <p>ارتفاع کابین چرخ‌وفلک با زاویه تغییر می‌کند. در این مثال، ارتفاع مرکز ۱۰ متر و شعاع چرخ‌وفلک ۱۰ متر است.</p>
           <div class="formula">h(x) = 10 + 10 sin(x)</div>
-          <p>x زاویه چرخش برحسب <b>رادیان</b> و h ارتفاع کابین برحسب متر است.</p>
+          <p>x زاویه چرخش برحسب <b>رادیان</b> و h ارتفاع کابین برحسب متر است. برای حل مثال فقط مقدار سینوس را در فرمول جای‌گذاری می‌کنیم.</p><div class="table-wrap"><table><thead><tr><th>مقدار sin(x)</th><th>محاسبه ارتفاع</th><th>جواب</th></tr></thead><tbody><tr><td>۰</td><td>۱۰ + ۱۰ × ۰</td><td>۱۰ متر</td></tr><tr><td>۱</td><td>۱۰ + ۱۰ × ۱</td><td>۲۰ متر</td></tr><tr><td>−۱</td><td>۱۰ + ۱۰ × (−۱)</td><td>۰ متر</td></tr></tbody></table></div>
           <div class="callout">در تابع‌های مثلثاتی، زاویه طبق قرارداد برحسب رادیان در نظر گرفته می‌شود. یک دور کامل برابر ۲π رادیان است.</div>
           <ol class="steps"><li>مرکز چرخ‌وفلک ۱۰ متر از زمین ارتفاع دارد.</li><li>جابجایی عمودی کابین برابر ۱۰ sin(x) است.</li><li>ارتفاع کابین = ارتفاع مرکز + جابجایی عمودی.</li></ol>
         </article>
@@ -269,35 +269,36 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
       </div>
       <article class="card" style="margin-top:14px">
         <h3>کاربرد اول: رشد جمعیت</h3>
-        <p>اگر جمعیت اولیه ۳۰ میلیون نفر باشد و هر سال ۲ درصد رشد کند، مدل جمعیت پس از t سال چنین است:</p>
-        <div class="formula">P(t) = 30 × (1.02)ᵗ</div>
+        <p>فرض کن مقدار اولیه ۱۰ باشد و در هر مرحله دو برابر شود. مدل ساده آن چنین است:</p>
+        <div class="formula">P(t) = 10 × 2ᵗ</div>
+        <p>مثلاً پس از ۲ مرحله: ۱۰ × ۲ × ۲ = ۴۰.</p>
         <div class="control">
-          <div class="control-row"><label for="years-growth">تعداد سال از سال پایه</label><b id="growth-years-label">۱۰ سال</b></div>
-          <input id="years-growth" type="range" min="0" max="20" step="1" value="10">
-          <div class="result" id="growth-result">۳۶٫۵۷ میلیون نفر</div>
+          <div class="control-row"><label for="years-growth">تعداد مرحله</label><b id="growth-years-label">۲ مرحله</b></div>
+          <input id="years-growth" type="range" min="0" max="5" step="1" value="2">
+          <div class="result" id="growth-result">۴۰</div>
         </div>
         <h3 style="margin-top:22px">کاربرد دوم: استهلاک دستگاه</h3>
-        <p>اگر ارزش یک دستگاه ۵۰ میلیون تومان باشد و هر سال ۳۵ درصد از ارزش باقی‌مانده آن کم شود، مدل ارزش پس از n سال چنین است:</p>
-        <div class="formula">V(n) = 50 × (0.65)ⁿ</div>
+        <p>فرض کن مقدار اولیه یک دستگاه ۸۰ میلیون تومان باشد و در هر مرحله نصف شود. مدل ساده آن چنین است:</p>
+        <div class="formula">V(n) = 80 × (1/2)ⁿ</div>
+        <p>مثلاً پس از ۲ مرحله: ۸۰ ÷ ۲ ÷ ۲ = ۲۰ میلیون تومان.</p>
         <div class="control">
-          <div class="control-row"><label for="years-decay">تعداد سال</label><b id="decay-years-label">۵ سال</b></div>
-          <input id="years-decay" type="range" min="0" max="10" step="1" value="5">
-          <div class="result" id="decay-result">۵٫۸۱ میلیون تومان</div>
+          <div class="control-row"><label for="years-decay">تعداد مرحله</label><b id="decay-years-label">۲ مرحله</b></div>
+          <input id="years-decay" type="range" min="0" max="4" step="1" value="2">
+          <div class="result" id="decay-result">۲۰ میلیون تومان</div>
         </div>
       </article>
       <div class="quiz-area" data-quiz-group="exponential"></div>
     </section>
 
     <section class="section" id="challenge">
-      <div class="section-head"><div><h2>۵. فعالیت تکمیلی برای سطح بالاتر از انتظار</h2><p>یک موقعیت را توضیح بده، تابع بساز و نتیجه را تفسیر کن.</p></div><span class="section-tag">پروژه عملکردی</span></div>
+      <div class="section-head"><div><h2>۵. یک تمرین ساده از زندگی روزمره</h2><p>با یک تابع ساده، مقدار هزینه را حساب می‌کنیم.</p></div><span class="section-tag">پروژه عملکردی</span></div>
       <article class="card">
-        <h3>چالش: هزینه استفاده از یک سرویس دیجیتال</h3>
-        <p>فرض کن یک سرویس آنلاین برای استفاده ماهانه سه سطح هزینه دارد: تا ۱۰ ساعت رایگان؛ از ۱۰ تا کمتر از ۵۰ ساعت، هر ساعت ۲ هزار تومان؛ از ۵۰ تا ۱۰۰ ساعت، هر ساعت ۳ هزار تومان.</p>
-        <p><b>متغیر مستقل:</b> x = ساعت استفاده در ماه</p>
-        <p><b>متغیر وابسته:</b> C(x) = هزینه فرضی به هزار تومان</p>
-        <div class="formula">C(x) =<br>0 &nbsp; اگر 0 ≤ x &lt; 10<br>2x &nbsp; اگر 10 ≤ x &lt; 50<br>3x &nbsp; اگر 50 ≤ x ≤ 100</div>
-        <ol class="steps"><li>دامنه را مشخص کن: [۰،۱۰۰].</li><li>هزینه استفاده ۲۰ ساعت را حساب کن: C(20)=40.</li><li>هزینه استفاده ۶۰ ساعت را حساب کن: C(60)=180.</li><li>توضیح بده چرا برای بازه‌های متفاوت از ضابطه‌های جداگانه استفاده شده است.</li></ol>
-        <div class="callout">این سناریو یک نمونه طراحی‌شده برای نشان دادن انتقال مفهوم به رشته کامپیوتر است؛ داده‌های آن فرضی‌اند و از کتاب نقل نشده‌اند.</div>
+        <h3>مثال: هزینه استفاده از یک سرویس</h3>
+        <p>فرض کن هر ساعت استفاده از یک سرویس ۲ هزار تومان هزینه دارد. اگر ۳ ساعت از آن استفاده کنیم، هزینه چقدر می‌شود؟</p>
+        <p><b>متغیر مستقل:</b> x = تعداد ساعت استفاده</p>
+        <p><b>متغیر وابسته:</b> C(x) = هزینه به هزار تومان</p>
+        <div class="formula">C(x) = 2x</div>
+        <ol class="steps"><li>فرمول را می‌نویسیم: C(x)=2x.</li><li>عدد ۳ را به جای x قرار می‌دهیم: C(3)=2×3.</li><li>جواب: C(3)=6، یعنی ۶ هزار تومان.</li></ol>
       </article>
     </section>
 
@@ -359,8 +360,8 @@ function makeGraph(elId,fn,options){
 makeGraph("graph-constant",()=>5,{xmin:-2,xmax:4,ymin:0,ymax:7});
 makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,points:[[-1,0,true],[2,3,true]]});
 makeGraph("graph-trig",x=>10+10*Math.sin(x),{xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,steps:8});
-makeGraph("graph-growth",x=>Math.pow(3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
-makeGraph("graph-decay",x=>Math.pow(1/3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+makeGraph("graph-growth",x=>Math.pow(2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+makeGraph("graph-decay",x=>Math.pow(1/2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
 function makePiecewiseGraph(){
  const root=document.getElementById("graph-piecewise");if(!root)return;
  const W=520,H=280,L=48,R=18,T=14,B=34,pw=W-L-R,ph=H-T-B;
@@ -397,12 +398,12 @@ function updateAngle(){
   document.getElementById("height-result").innerHTML=fa.format(h)+" متر <small>ارتفاع کابین از سطح زمین</small>";
 }
 function updateGrowth(){
-  const t=Number(document.getElementById("years-growth").value), p=30*Math.pow(1.02,t);
+  const t=Number(document.getElementById("years-growth").value), p=10*Math.pow(2,t);
   document.getElementById("growth-years-label").textContent=fa.format(t)+" سال";
   document.getElementById("growth-result").textContent=fa.format(p)+" میلیون نفر";
 }
 function updateDecay(){
-  const n=Number(document.getElementById("years-decay").value), v=50*Math.pow(.65,n);
+  const n=Number(document.getElementById("years-decay").value), v=80*Math.pow(.5,n);
   document.getElementById("decay-years-label").textContent=fa.format(n)+" سال";
   document.getElementById("decay-result").textContent=fa.format(v)+" میلیون تومان";
 }
@@ -414,30 +415,30 @@ updateUsage();updateAngle();updateGrowth();updateDecay();
 
 const questions={
 review:[
- {level:"آسان",q:"تابع f(x)=5 برای هر ورودی مجاز چه خروجی‌ای دارد؟",a:["۵","x","۰"],correct:0,why:"تابع ثابت همیشه همان عدد ثابت ۵ را برمی‌گرداند."},
- {level:"متوسط",q:"شیب خط گذرنده از A(−1,0) و B(2,3) کدام است؟",a:["۰","۱","۳"],correct:1,why:"m=(3−0)/(2−(−1))=3/3=1."},
- {level:"چالشی",q:"در دامنه {−1,1,3} برای f(x)=2x−1 چند نقطه روی نمودار داریم؟",a:["یک نقطه","دو نقطه","سه نقطه"],correct:2,why:"هر سه عدد عضو دامنه‌اند و هر ورودی دقیقاً یک خروجی دارد؛ پس سه نقطه داریم."}
+ {level:"آسان",q:"اگر f(x)=2x−1 باشد، f(2) چند می‌شود؟",a:["۳","۲","۵"],correct:0,why:"عدد ۲ را جای x می‌گذاریم: ۲×۲−۱=۴−۱=۳."},
+ {level:"تمرین مشابه",q:"اگر f(x)=5 باشد، f(3) چند است؟",a:["۵","۳","۸"],correct:0,why:"تابع ثابت همیشه خروجی ۵ دارد."},
+ {level:"مرور",q:"شیب خط گذرنده از A(−1,0) و B(2,3) کدام است؟",a:["۱","۲","۳"],correct:0,why:"m=(۳−۰)÷(۲−(−۱))=۳÷۳=۱."}
 ],
 piecewise:[
- {level:"آسان",q:"اگر 0≤x<10 باشد، هزینه طبق مدل آموزشی برق چقدر است؟",a:["۰","50x","120x"],correct:0,why:"در بازه اول مصرف رایگان است و ضابطه برابر صفر است."},
- {level:"متوسط",q:"برای x=70 کدام ضابطه را انتخاب می‌کنیم؟",a:["۰","50x","120x"],correct:1,why:"عدد ۷۰ در بازه 10≤x<100 قرار دارد؛ پس ضابطه دوم انتخاب می‌شود."},
- {level:"چالشی",q:"طبق مدل، f(100) کدام مقدار است؟",a:["۵۰۰۰","۱۰۰۰۰","۱۲۰۰۰"],correct:2,why:"عدد ۱۰۰ در بازه سوم قرار می‌گیرد؛ f(100)=120×100=12000."}
+ {level:"آسان",q:"اگر x=5 باشد، طبق ضابطه اول هزینه چقدر است؟",a:["۰ تومان","۵۰ تومان","۵۰۰ تومان"],correct:0,why:"عدد ۵ در بازه اول قرار دارد و ضابطه اول برابر صفر است."},
+ {level:"تمرین مشابه",q:"برای x=20، مقدار 50x چند می‌شود؟",a:["۱۰۰۰","۵۰۰","۲۰۰۰"],correct:0,why:"۵۰ را در ۲۰ ضرب می‌کنیم: ۵۰×۲۰=۱۰۰۰."},
+ {level:"مرور",q:"طبق ضابطه سوم، f(100)=120×100 چند است؟",a:["۱۲۰۰","۱۲۰۰۰","۱۰۰۰۰"],correct:1,why:"۱۲۰×۱۰۰=۱۲۰۰۰."}
 ],
 trig:[
- {level:"آسان",q:"در تابع h(x)=10+10sin(x)، زاویه x با چه واحدی در نظر گرفته می‌شود؟",a:["درجه","رادیان","متر"],correct:1,why:"در این پودمان، متغیر تابع مثلثاتی طبق قرارداد برحسب رادیان است."},
- {level:"متوسط",q:"ارتفاع کابین در زاویه x=0 چقدر است؟",a:["۰ متر","۱۰ متر","۲۰ متر"],correct:1,why:"sin(0)=0، بنابراین h(0)=10+10×0=10."},
- {level:"چالشی",q:"بیشترین ارتفاع مدل چرخ‌وفلک با شعاع ۱۰ و مرکز در ارتفاع ۱۰ متر چقدر است؟",a:["۱۰ متر","۱۵ متر","۲۰ متر"],correct:2,why:"بیشترین مقدار sin برابر ۱ است؛ پس h=10+10×1=20 متر."}
+ {level:"آسان",q:"مقدار sin(0) کدام است؟",a:["۰","۱","−۱"],correct:0,why:"سینوس صفر برابر صفر است."},
+ {level:"تمرین مشابه",q:"اگر h(x)=10+10sin(x) و sin(x)=0 باشد، ارتفاع چقدر است؟",a:["۱۰ متر","۲۰ متر","۰ متر"],correct:0,why:"h=۱۰+۱۰×۰=۱۰ متر."},
+ {level:"مرور",q:"اگر sin(x)=1 باشد، h(x)=10+10sin(x) چند می‌شود؟",a:["۱۰ متر","۲۰ متر","۰ متر"],correct:1,why:"h=۱۰+۱۰×۱=۲۰ متر."}
 ],
 exponential:[
- {level:"آسان",q:"نمودار y=3ˣ با افزایش x چه رفتاری دارد؟",a:["صعودی","نزولی","ثابت"],correct:0,why:"چون پایه ۳ بزرگ‌تر از ۱ است، تابع نمایی صعودی است."},
- {level:"متوسط",q:"مقدار 3⁰ کدام است؟",a:["۰","۱","۳"],correct:1,why:"هر عدد مثبت و ناصفر به توان صفر برابر ۱ است."},
- {level:"چالشی",q:"اگر پایه تابع نمایی بین صفر و یک باشد، با افزایش x چه اتفاقی می‌افتد؟",a:["تابع افزایش می‌یابد","تابع کاهش می‌یابد","تابع ثابت می‌ماند"],correct:1,why:"وقتی 0<a<1 باشد، هر بار ضرب در a مقدار را کوچک‌تر می‌کند؛ پس تابع نزولی است."}
+ {level:"آسان",q:"مقدار 2⁰ کدام است؟",a:["۱","۰","۲"],correct:0,why:"هر عدد غیرصفر به توان صفر برابر ۱ است."},
+ {level:"تمرین مشابه",q:"مقدار 2¹ کدام است؟",a:["۱","۲","۴"],correct:1,why:"هر عدد به توان یک برابر خود عدد است؛ پس جواب ۲ است."},
+ {level:"مرور",q:"مقدار 2² کدام است؟",a:["۲","۴","۸"],correct:1,why:"۲² یعنی ۲×۲ که برابر ۴ است."}
 ]
 };
 document.querySelectorAll(".quiz-area").forEach(area=>{
  const key=area.dataset.quizGroup, data=questions[key]; if(!data)return;
  const section=document.createElement("section");section.className="section";
- section.innerHTML='<div class="section-head"><div><h2>آزمون همین درس</h2><p>اول پاسخ را انتخاب کن؛ بعد دکمه بررسی را بزن.</p></div><span class="section-tag">آسان · متوسط · چالشی</span></div>';
+ section.innerHTML='<div class="section-head"><div><h2>تمرین همین درس</h2><p>سؤال‌ها از مثال‌های ساده همان درس انتخاب شده‌اند.</p></div><span class="section-tag">نمونه ساده · تمرین مشابه · مرور</span></div>';
  const grid=document.createElement("div");grid.className="quiz-grid";
  data.forEach((q,index)=>{
   const card=document.createElement("article");card.className="quiz";card.dataset.answer=String(q.correct);
