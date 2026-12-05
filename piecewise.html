@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f9">
+  <meta name="description" content="تعیین ضابطه با توجه به بازه ورودی و رسم قسمت‌های مختلف تابع.">
+  <title>تابع چندضابطه‌ای | ریاضی (۳)</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/lesson.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">∑</span>
+          <span>ریاضی (۳)<small>پایه دوازدهم · فنی‌وحرفه‌ای</small></span>
+        </a>
+        <div class="header-actions"><button class="action-btn light no-print" type="button" data-print>چاپ / ذخیره PDF</button></div>
+      </div>
+      <nav class="primary-nav" aria-label="فهرست صفحات"><a href="index.html">صفحه اصلی</a><a href="review.html">تابع ثابت و خطی</a><a href="piecewise.html" class="active" aria-current="page">چندضابطه‌ای</a><a href="trig.html">مثلثاتی</a><a href="exponential.html">نمایی</a><a href="tools.html">ابزارهای ریاضی</a></nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <header class="page-heading">
+      <div>
+        <div class="page-kicker">درس ۱ · پودمان اول</div>
+        <h1>تابع چندضابطه‌ای</h1>
+        <p>تعیین ضابطه با توجه به بازه ورودی و رسم قسمت‌های مختلف تابع.</p>
+        
+      </div>
+    </header>
+    <div class="content-section"><div class="grid-2">
+        <article class="card">
+          <h3>مفهوم اصلی</h3>
+          <p>ممکن است یک ورودی در یک بازه با یک قانون و در بازه‌ای دیگر با قانون متفاوت محاسبه شود. برای محاسبه f(x)، اول جای x را در دامنه مشخص می‌کنیم و بعد قانون همان بازه را به کار می‌بریم.</p>
+          <div class="formula">f(x) = { قانون اول، در بازه اول<br>قانون دوم، در بازه دوم }</div>
+          <div class="callout">نکته رسم: هر ضابطه را فقط روی بازه خودش رسم کن؛ سپس همه قسمت‌ها را در یک دستگاه مختصات نشان بده.</div>
+          <h3>مثال کتاب: تعرفه فرضی برق</h3>
+          <p>در الگوی آموزشی کتاب، مصرف کمتر از ۱۰ کیلووات‌ساعت رایگان است؛ از ۱۰ تا کمتر از ۱۰۰، هر واحد ۵۰ تومان و از ۱۰۰ تا ۵۰۰، هر واحد ۱۲۰ تومان محاسبه می‌شود.</p>
+        </article>
+        <article class="card">
+          <h3>قانون تابع هزینه</h3>
+          <div class="formula">f(x) =<br>0 &nbsp;&nbsp; اگر 0 ≤ x &lt; 10<br>50x &nbsp;&nbsp; اگر 10 ≤ x &lt; 100<br>120x &nbsp;&nbsp; اگر 100 ≤ x ≤ 500</div>
+          <p>دامنه این مدل [۰،۵۰۰] است. x میزان مصرف و f(x) هزینه فرضی برحسب تومان است.</p>
+          <div class="table-wrap"><table><thead><tr><th>مصرف x</th><th>هزینه f(x)</th></tr></thead><tbody><tr><td>۵</td><td>۰</td></tr><tr><td>۷۰</td><td>۳۵۰۰</td></tr><tr><td>۱۰۰</td><td>۱۲۰۰۰</td></tr><tr><td>۲۰۰</td><td>۲۴۰۰۰</td></tr></tbody></table></div>
+          <p style="font-size:11px;color:var(--muted)">مقادیر جدول مستقیماً از ضابطه آموزشی بالا محاسبه شده‌اند؛ این تعرفه نمونه درسی است، نه تعرفه واقعی برق.</p>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>نمودار تابع چندضابطه‌ای</h3>
+        <div class="graph-wrap"><div id="graph-piecewise"></div><div class="graph-caption">نمایش بخشی از دامنه؛ دایره توخالی یعنی آن نقطه در آن ضابطه شامل نیست.</div></div>
+        <p>در x=۱۰، نقطه (۱۰،۰) باز و (۱۰،۵۰۰) بسته است. در x=۱۰۰، نقطه (۱۰۰،۵۰۰۰) باز و (۱۰۰،۱۲۰۰۰) بسته است؛ پس مرز بازه‌ها باید دقیق بررسی شود.</p>
+      </article>
+      <article class="card" style="margin-top:14px">
+        <h3>محاسبه‌گر تابع چندضابطه‌ای</h3>
+        <p>مقدار مصرف را تغییر بده و ببین کدام ضابطه انتخاب می‌شود.</p>
+        <div class="control">
+          <div class="control-row"><label for="usage">مصرف برق (x)</label><b id="usage-value">۷۰</b></div>
+          <input id="usage" type="range" min="0" max="500" step="1" value="70">
+          <div class="result" id="usage-result">۳۵۰۰ تومان <small>ضابطه دوم: 50x</small></div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="piecewise"></div></div><p class="source-note">منبع: کتاب ریاضی (۳)، پودمان اول.</p>
+  </main>
+  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
+</body>
+</html>
