@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>ریاضی در زندگی | پودمان اول ریاضی ۳</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--line:#293653;--text:#edf2ff;--muted:#a8b4cf;--cyan:#65d5e8;--purple:#a78bfa;--lime:#b8e986;--orange:#ffbd69;--danger:#ff8585;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:radial-gradient(circle at 12% 5%,#182a46 0,transparent 27%),radial-gradient(circle at 90% 30%,#211c46 0,transparent 24%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px max(20px,calc((100vw - 1380px)/2));background:rgba(11,16,32,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#101729;font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.top-actions{display:flex;align-items:center;gap:9px}
+.pill{padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}
+.layout{max-width:1380px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;padding:28px 22px 70px}
+.sidebar{position:sticky;top:86px;align-self:start;background:rgba(18,26,45,.82);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.sidebar-title{font-size:12px;color:var(--muted);margin:0 10px 12px}
+.nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#c3cde2;font-size:13px;transition:.2s;margin:3px 0}
+.nav-link:hover,.nav-link.active{background:#23304d;color:#fff}
+.nav-link span{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#2b3a5b;color:var(--cyan);font-size:12px}
+.sidebar-note{margin-top:18px;padding:13px;border-radius:14px;background:#1b2944;color:var(--muted);font-size:12px}
+main{min-width:0}
+.hero{position:relative;overflow:hidden;min-height:350px;padding:42px;border:1px solid #34425f;border-radius:28px;background:linear-gradient(115deg,rgba(27,43,71,.97),rgba(35,29,72,.94));box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+.hero:before{width:300px;height:300px;left:-60px;top:-100px;background:radial-gradient(circle,rgba(101,213,232,.25),transparent 68%)}
+.hero:after{width:250px;height:250px;right:40%;bottom:-160px;background:radial-gradient(circle,rgba(167,139,250,.22),transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.2px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--cyan)}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.45;margin:12px 0 10px}
+.hero p{max-width:680px;color:#c0cbe0;margin:0 0 22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-primary{color:#101729;background:linear-gradient(135deg,var(--cyan),#a3edda)}
+.btn-secondary{color:var(--text);background:#293957;border:1px solid #415274}
+.hero-orbit{position:absolute;left:7%;top:22%;width:205px;height:205px;border:1px solid rgba(101,213,232,.25);border-radius:50%;animation:spin 24s linear infinite}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(167,139,250,.25)}
+.hero-orbit:before{inset:25px}.hero-orbit:after{inset:55px}
+.hero-orbit b{position:absolute;top:15px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 22px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.metric{padding:16px;background:rgba(18,26,45,.88);border:1px solid var(--line);border-radius:16px}
+.metric strong{display:block;font-size:22px;color:var(--cyan)}
+.metric span{font-size:12px;color:var(--muted)}
+.section{margin-top:34px;scroll-margin-top:90px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:15px}
+.section-head h2{margin:0;font-size:23px}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.section-tag{white-space:nowrap;color:var(--cyan);font-size:11px;border:1px solid #345168;border-radius:99px;padding:5px 10px}
+.card{background:rgba(18,26,45,.88);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{color:#c1cce0;margin:8px 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.callout{padding:13px 15px;border-right:3px solid var(--cyan);background:#17243c;border-radius:12px;color:#dbe6fa;margin:12px 0}
+.formula{direction:ltr;unicode-bidi:isolate;text-align:center;padding:13px;margin:12px 0;background:#0d1628;border:1px solid #2d3d5d;border-radius:13px;color:#fff;font-size:19px;font-weight:700;letter-spacing:.3px}
+.steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:step;position:relative;padding:8px 42px 8px 0;color:#c5d0e3}
+.steps li:before{content:counter(step);position:absolute;right:0;top:9px;width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:#263958;color:var(--cyan);font-size:12px;font-weight:bold}
+.graph-wrap{background:#0d1628;border:1px solid #293b5c;border-radius:15px;padding:10px;min-width:0}
+.graph-wrap svg{width:100%;height:auto;display:block;max-height:300px}
+.graph-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:5px}
+.graph-grid{stroke:#23324c;stroke-width:1}.graph-axis{stroke:#a8b4cf;stroke-width:1.5}.graph-curve{fill:none;stroke:#65d5e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.graph-label{fill:#98a8c5;font-size:10px}
+.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:8px 0}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-left:5px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:410px;text-align:center}
+th,td{padding:10px;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#1e2c48;color:var(--cyan)}
+td{color:#d9e2f2}
+tr:last-child td{border-bottom:0}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+input[type=number]{width:100%;min-width:0;background:#0d1628;border:1px solid #3a4b6c;border-radius:10px;padding:10px;color:var(--text);outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
+.control{background:#101b30;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.control-row{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+.result{font-size:22px;color:var(--lime);font-weight:800;margin-top:8px}
+.result small{font-size:12px;color:var(--muted);font-weight:500}
+.quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.quiz{padding:16px;border-radius:15px;background:#101a2e;border:1px solid var(--line)}
+.level{font-size:10px;color:var(--cyan);display:inline-block;padding:3px 8px;border-radius:99px;background:#1d3048;margin-bottom:7px}
+.quiz h4{font-size:13px;margin:3px 0 10px;line-height:1.8}
+.option{display:block;width:100%;text-align:right;margin:6px 0;padding:8px 10px;background:#1b2943;color:#d6e0f0;border:1px solid transparent;border-radius:9px;font-size:12px}
+.option:hover{border-color:#536a92}
+.option.selected{border-color:var(--cyan);background:#203c4d}
+.option.correct{border-color:#74c99a;background:#17362f}
+.option.wrong{border-color:#ec8787;background:#3a222e}
+.check-btn{margin-top:8px;padding:7px 12px;border:0;border-radius:9px;background:#314665;color:#fff;font-size:11px}
+.feedback{min-height:28px;color:var(--muted);font-size:11px;margin-top:7px}
+.source-note{font-size:11px;color:#8493b0;border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+.steps-list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.present-step{padding:14px;border:1px solid var(--line);border-radius:14px;background:#131f35}
+.present-step b{display:block;color:var(--cyan);font-size:12px;margin-bottom:5px}
+.present-step span{font-size:12px;color:var(--muted)}
+.footer{text-align:center;color:#7f8eaa;font-size:11px;margin:32px 0 10px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:10px}.sidebar-title,.sidebar-note{display:none}.nav-link{font-size:11px;padding:7px 9px}.nav-link span{width:20px;height:20px}.hero-orbit{opacity:.45;left:-20px}}
+@media(max-width:700px){.layout{padding:16px 12px 45px;gap:12px}.topbar{padding:10px 14px}.pill{display:none}.hero{padding:28px 22px;min-height:300px}.hero-orbit{width:120px;height:120px;top:auto;bottom:-20px;left:-15px}.hero-orbit:before{inset:15px}.hero-orbit:after{inset:32px}.metrics{gap:7px}.metric{padding:11px}.metric strong{font-size:18px}.metric span{font-size:10px}.grid-2,.grid-3,.quiz-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.steps-list{grid-template-columns:repeat(2,1fr)}.card{padding:17px}.section-head h2{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">ƒ</span><span>ریاضی در زندگی<small>ریاضی ۳ · پایه دوازدهم فنی‌وحرفه‌ای</small></span></a>
+  <div class="top-actions"><span class="pill">پودمان اول · کاربرد برخی تابع‌ها در زندگی</span><a class="btn btn-secondary" href="#presentation">راهنمای ارائه</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="فهرست درس‌ها">
+    <p class="sidebar-title">مسیر یادگیری</p>
+    <a class="nav-link active" href="#home"><span>۰</span>شروع پروژه</a>
+    <a class="nav-link" href="#review"><span>۱</span>مرور تابع و خط</a>
+    <a class="nav-link" href="#piecewise"><span>۲</span>تابع چندضابطه‌ای</a>
+    <a class="nav-link" href="#trig"><span>۳</span>تابع مثلثاتی</a>
+    <a class="nav-link" href="#exponential"><span>۴</span>تابع نمایی</a>
+    <a class="nav-link" href="#challenge"><span>۵</span>فعالیت تکمیلی</a>
+    <a class="nav-link" href="#presentation"><span>۶</span>ارائه و ارزشیابی</a>
+    <div class="sidebar-note">روش این پروژه: مفهوم ← مثال حل‌شده ← نمودار/کاربرد ← آزمون همان درس</div>
+  </aside>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orbit"><b></b></div>
+      <div class="hero-content">
+        <span class="eyebrow">پروژه تعاملی آموزش ریاضی</span>
+        <h1>تابع‌ها فقط فرمول نیستند؛<br>مدل زندگی‌اند.</h1>
+        <p>از هزینه پلکانی برق تا حرکت چرخ‌وفلک و رشد جمعیت؛ در این پروژه سه نوع تابع پودمان اول را با مثال، نمودار، محاسبه‌گر و آزمون تمرین می‌کنیم.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#review">شروع یادگیری</a><a class="btn btn-secondary" href="#challenge">رفتن به فعالیت عملی</a></div>
+      </div>
+    </section>
+    <div class="metrics">
+      <div class="metric"><strong>۳</strong><span>موضوع اصلی پودمان</span></div>
+      <div class="metric"><strong>۹+</strong><span>پرسش تمرینی در سه سطح</span></div>
+      <div class="metric"><strong>۳</strong><span>مدل واقعی و محاسبه‌گر</span></div>
+    </div>
+
+    <section class="section" id="review">
+      <div class="section-head"><div><h2>۱. مرور: تابع، تابع ثابت و تابع خطی</h2><p>پیش‌نیازهایی که در جزوه کلاس آمده‌اند.</p></div><span class="section-tag">پایه حل تمرین‌ها</span></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>تابع چیست؟</h3>
+          <p>تابع رابطه‌ای است که به هر عضو دامنه دقیقاً یک مقدار از مجموعه مقصد نسبت می‌دهد. برای هر ورودی مجاز، فقط یک خروجی داریم.</p>
+          <div class="callout">دامنه: ورودی‌های مجاز تابع · برد: خروجی‌هایی که تابع واقعاً تولید می‌کند.</div>
+          <h3>تابع ثابت</h3><p>خروجی تابع برای تمام ورودی‌های مجاز یک عدد ثابت است.</p>
+          <div class="formula">f(x) = 5</div>
+          <div class="graph-wrap"><div id="graph-constant"></div><div class="graph-caption">نمودار تابع ثابت؛ خطی موازی محور x است.</div></div>
+        </article>
+        <article class="card">
+          <h3>تابع خطی و شیب</h3>
+          <p>برای تعیین معادله خط، دو نقطه از آن کافی است. شیب، میزان تغییر y به ازای تغییر x را نشان می‌دهد.</p>
+          <div class="formula">m = (y₂ − y₁) / (x₂ − x₁)</div>
+          <div class="formula">y − y₁ = m(x − x₁)</div>
+          <p><b>مثال جزوه:</b> خطی که از A(−1,0) و B(2,3) می‌گذرد.</p>
+          <ol class="steps"><li>شیب: m = (3−0) ÷ (2−(−1)) = 1</li><li>جای‌گذاری A: y−0 = 1(x+1)</li><li>معادله: y = x+1</li></ol>
+          <div class="graph-wrap"><div id="graph-linear"></div><div class="graph-caption">نمودار معادله y = x + 1</div></div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>نمونه جزوه: رسم f(x)=2x−1 برای دامنه‌های مختلف</h3>
+        <p>قانون تابع ثابت است؛ فقط دامنه تغییر می‌کند. در بازه باز، نقطه انتهایی توخالی و در بازه بسته، نقطه انتهایی توپر است. برای دامنه مجموعه‌ای، فقط نقاط متناظر را رسم می‌کنیم.</p>
+        <div class="grid-3">
+          <div><div class="formula">−1 &lt; x ≤ 2</div><p>بازه از −۱ باز تا ۲ بسته است.</p></div>
+          <div><div class="formula">x ≤ 0</div><p>از سمت چپ تا صفر ادامه دارد و صفر بسته است.</p></div>
+          <div><div class="formula">{−1,1,3}</div><p>فقط سه ورودی مشخص مجازند.</p></div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="review"></div>
+    </section>
+
+    <section class="section" id="piecewise">
+      <div class="section-head"><div><h2>۲. تابع چندضابطه‌ای</h2><p>وقتی قانون تابع در قسمت‌های مختلف دامنه عوض می‌شود.</p></div><span class="section-tag">درس اول کتاب</span></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>مفهوم اصلی</h3>
+          <p>ممکن است یک ورودی در یک بازه با یک قانون و در بازه‌ای دیگر با قانون متفاوت محاسبه شود. برای محاسبه f(x)، اول جای x را در دامنه مشخص می‌کنیم و بعد قانون همان بازه را به کار می‌بریم.</p>
+          <div class="formula">f(x) = { قانون اول، در بازه اول<br>قانون دوم، در بازه دوم }</div>
+          <div class="callout">نکته رسم: هر ضابطه را فقط روی بازه خودش رسم کن؛ سپس همه قسمت‌ها را در یک دستگاه مختصات نشان بده.</div>
+          <h3>مثال کتاب: تعرفه فرضی برق</h3>
+          <p>در الگوی آموزشی کتاب، مصرف کمتر از ۱۰ کیلووات‌ساعت رایگان است؛ از ۱۰ تا کمتر از ۱۰۰، هر واحد ۵۰ تومان و از ۱۰۰ تا ۵۰۰، هر واحد ۱۲۰ تومان محاسبه می‌شود.</p>
+        </article>
+        <article class="card">
+          <h3>قانون تابع هزینه</h3>
+          <div class="formula">f(x) =<br>0 &nbsp;&nbsp; اگر 0 ≤ x &lt; 10<br>5x &nbsp;&nbsp; اگر 10 ≤ x &lt; 100<br>12x &nbsp;&nbsp; اگر 100 ≤ x ≤ 500</div>
+          <p>دامنه این مدل [۰،۵۰۰] است. x میزان مصرف و f(x) هزینه فرضی برحسب تومان است.</p>
+          <div class="table-wrap"><table><thead><tr><th>مصرف x</th><th>هزینه f(x)</th></tr></thead><tbody><tr><td>۵</td><td>۰</td></tr><tr><td>۷۰</td><td>۳۵۰</td></tr><tr><td>۱۰۰</td><td>۱۲۰۰</td></tr><tr><td>۲۰۰</td><td>۲۴۰۰</td></tr></tbody></table></div>
+          <p style="font-size:11px;color:var(--muted)">مقادیر جدول مستقیماً از ضابطه آموزشی بالا محاسبه شده‌اند؛ این تعرفه نمونه درسی است، نه تعرفه واقعی برق.</p>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>محاسبه‌گر تابع چندضابطه‌ای</h3>
+        <p>مقدار مصرف را تغییر بده و ببین کدام ضابطه انتخاب می‌شود.</p>
+        <div class="control">
+          <div class="control-row"><label for="usage">مصرف برق (x)</label><b id="usage-value">۷۰</b></div>
+          <input id="usage" type="range" min="0" max="500" step="1" value="70">
+          <div class="result" id="usage-result">۳۵۰ تومان <small>ضابطه دوم: 5x</small></div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="piecewise"></div>
+    </section>
+
+    <section class="section" id="trig">
+      <div class="section-head"><div><h2>۳. تابع مثلثاتی</h2><p>مدل‌سازی پدیده‌هایی که تکرار می‌شوند.</p></div><span class="section-tag">درس دوم کتاب</span></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>از چرخ‌وفلک تا تابع سینوس</h3>
+          <p>ارتفاع کابین چرخ‌وفلک با زاویه چرخش تغییر می‌کند. در نمونه کتاب، شعاع چرخ‌وفلک ۱۰ متر و ارتفاع مرکز آن از زمین ۱۰ متر است.</p>
+          <div class="formula">h(x) = 10 + 10 sin(x)</div>
+          <p>x زاویه چرخش برحسب <b>رادیان</b> و h ارتفاع کابین برحسب متر است.</p>
+          <div class="callout">در تابع‌های مثلثاتی، زاویه طبق قرارداد برحسب رادیان در نظر گرفته می‌شود. یک دور کامل برابر ۲π رادیان است.</div>
+          <ol class="steps"><li>مرکز چرخ‌وفلک ۱۰ متر از زمین ارتفاع دارد.</li><li>جابجایی عمودی کابین برابر ۱۰ sin(x) است.</li><li>ارتفاع کابین = ارتفاع مرکز + جابجایی عمودی.</li></ol>
+        </article>
+        <article class="card">
+          <h3>نمودار ارتفاع کابین</h3>
+          <div class="graph-wrap"><div id="graph-trig"></div><div class="graph-caption">یک دور کامل چرخ‌وفلک؛ زاویه از ۰ تا ۲π رادیان</div></div>
+          <div class="legend"><span><i></i>ارتفاع کابین</span></div>
+          <p>کمترین ارتفاع ۰ متر، بیشترین ارتفاع ۲۰ متر و ارتفاع مرکز ۱۰ متر است.</p>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>آزمایش تعاملی چرخ‌وفلک</h3>
+        <p>زاویه را تغییر بده و ارتفاع کابین را ببین. ماشین‌حساب با رادیان کار می‌کند.</p>
+        <div class="control">
+          <div class="control-row"><label for="angle">زاویه چرخش</label><b id="angle-value">۰</b></div>
+          <input id="angle" type="range" min="0" max="6.283" step="0.01" value="0">
+          <div class="result" id="height-result">۱۰ متر <small>ارتفاع کابین از سطح زمین</small></div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="trig"></div>
+    </section>
+
+    <section class="section" id="exponential">
+      <div class="section-head"><div><h2>۴. تابع نمایی</h2><p>برای مدل‌سازی رشد و کاهش درصدی.</p></div><span class="section-tag">درس سوم کتاب</span></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>شکل کلی تابع نمایی</h3>
+          <div class="formula">f(x) = aˣ &nbsp;&nbsp; (a &gt; 0 و a ≠ 1)</div>
+          <p>با یک واحد افزایش x، مقدار تابع در پایه a ضرب می‌شود.</p>
+          <ul class="steps"><li>اگر a بزرگ‌تر از ۱ باشد، تابع صعودی است.</li><li>اگر a بین صفر و ۱ باشد، تابع نزولی است.</li><li>دامنه تابع نمایی R و مقدارهای آن همواره مثبت‌اند.</li><li>نمودار تابع aˣ از نقطه (۰،۱) می‌گذرد.</li></ul>
+        </article>
+        <article class="card">
+          <h3>مقایسه دو رفتار</h3>
+          <div class="grid-2">
+            <div><div class="formula">y = 3ˣ</div><div id="graph-growth" class="graph-wrap"></div><p style="font-size:11px">پایه بزرگ‌تر از ۱؛ رشد</p></div>
+            <div><div class="formula">y = (۱/۳)ˣ</div><div id="graph-decay" class="graph-wrap"></div><p style="font-size:11px">پایه بین صفر و ۱؛ کاهش</p></div>
+          </div>
+        </article>
+      </div>
+      <article class="card" style="margin-top:14px">
+        <h3>کاربرد اول: رشد جمعیت</h3>
+        <p>اگر جمعیت اولیه ۳۰ میلیون نفر باشد و هر سال ۲ درصد رشد کند، مدل جمعیت پس از t سال چنین است:</p>
+        <div class="formula">P(t) = 30 × (1.02)ᵗ</div>
+        <div class="control">
+          <div class="control-row"><label for="years-growth">تعداد سال از سال پایه</label><b id="growth-years-label">۱۰ سال</b></div>
+          <input id="years-growth" type="range" min="0" max="20" step="1" value="10">
+          <div class="result" id="growth-result">۳۶٫۵۷ میلیون نفر</div>
+        </div>
+        <h3 style="margin-top:22px">کاربرد دوم: استهلاک دستگاه</h3>
+        <p>اگر ارزش یک دستگاه ۵۰ میلیون تومان باشد و هر سال ۳۵ درصد از ارزش باقی‌مانده آن کم شود، مدل ارزش پس از n سال چنین است:</p>
+        <div class="formula">V(n) = 50 × (0.65)ⁿ</div>
+        <div class="control">
+          <div class="control-row"><label for="years-decay">تعداد سال</label><b id="decay-years-label">۵ سال</b></div>
+          <input id="years-decay" type="range" min="0" max="10" step="1" value="5">
+          <div class="result" id="decay-result">۵٫۸۱ میلیون تومان</div>
+        </div>
+      </article>
+      <div class="quiz-area" data-quiz-group="exponential"></div>
+    </section>
+
+    <section class="section" id="challenge">
+      <div class="section-head"><div><h2>۵. فعالیت تکمیلی برای سطح بالاتر از انتظار</h2><p>یک موقعیت را توضیح بده، تابع بساز و نتیجه را تفسیر کن.</p></div><span class="section-tag">پروژه عملکردی</span></div>
+      <article class="card">
+        <h3>چالش: هزینه استفاده از یک سرویس دیجیتال</h3>
+        <p>فرض کن یک سرویس آنلاین برای استفاده ماهانه سه سطح هزینه دارد: تا ۱۰ ساعت رایگان؛ از ۱۰ تا کمتر از ۵۰ ساعت، هر ساعت ۲ هزار تومان؛ از ۵۰ تا ۱۰۰ ساعت، هر ساعت ۳ هزار تومان.</p>
+        <p><b>متغیر مستقل:</b> x = ساعت استفاده در ماه</p>
+        <p><b>متغیر وابسته:</b> C(x) = هزینه فرضی به هزار تومان</p>
+        <div class="formula">C(x) =<br>0 &nbsp; اگر 0 ≤ x &lt; 10<br>2x &nbsp; اگر 10 ≤ x &lt; 50<br>3x &nbsp; اگر 50 ≤ x ≤ 100</div>
+        <ol class="steps"><li>دامنه را مشخص کن: [۰،۱۰۰].</li><li>هزینه استفاده ۲۰ ساعت را حساب کن: C(20)=40.</li><li>هزینه استفاده ۶۰ ساعت را حساب کن: C(60)=180.</li><li>توضیح بده چرا برای بازه‌های متفاوت از ضابطه‌های جداگانه استفاده شده است.</li></ol>
+        <div class="callout">این سناریو یک نمونه طراحی‌شده برای نشان دادن انتقال مفهوم به رشته کامپیوتر است؛ داده‌های آن فرضی‌اند و از کتاب نقل نشده‌اند.</div>
+      </article>
+    </section>
+
+    <section class="section" id="presentation">
+      <div class="section-head"><div><h2>۶. چطور پروژه را ارائه کنی؟</h2><p>ترتیب کوتاه و منظم برای دفاع جلوی معلم.</p></div><span class="section-tag">راهنمای دفاع</span></div>
+      <div class="card">
+        <div class="steps-list">
+          <div class="present-step"><b>۱. معرفی مسئله</b><span>بگو تابع‌ها برای توصیف رابطه بین دو کمیت در زندگی استفاده می‌شوند.</span></div>
+          <div class="present-step"><b>۲. معرفی متغیرها</b><span>ورودی، خروجی و دامنه هر مدل را مشخص کن.</span></div>
+          <div class="present-step"><b>۳. ساخت و حل تابع</b><span>قانون تابع را بنویس، مقدارگذاری کن و نمودار را توضیح بده.</span></div>
+          <div class="present-step"><b>۴. تحلیل نتیجه</b><span>نتیجه عددی را با زبان ساده تفسیر کن و محدودیت مدل را بگو.</span></div>
+        </div>
+        <h3 style="margin-top:22px">متن پیشنهادی شروع ارائه</h3>
+        <p>«موضوع پروژه من کاربرد تابع‌ها در زندگی است. در این پروژه سه مدل را بررسی کرده‌ام: هزینه پلکانی که با تابع چندضابطه‌ای نمایش داده می‌شود، ارتفاع کابین چرخ‌وفلک که رفتار مثلثاتی دارد و رشد یا کاهش درصدی که با تابع نمایی مدل می‌شود. در هر بخش ابتدا متغیرها را مشخص کرده‌ام، سپس قانون تابع و نتیجه را به دست آورده‌ام.»</p>
+        <h3 style="margin-top:20px">چک‌لیست پیش از تحویل</h3>
+        <label style="display:block;margin:7px 0"><input type="checkbox"> تعریف متغیرهای مستقل و وابسته را توضیح می‌دهم.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم هر سه نوع تابع را با مثال توضیح بدهم.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم نمودارها و دامنه‌ها را بخوانم.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox"> یک مثال را بدون نگاه کردن به جواب حل می‌کنم.</label>
+        <label style="display:block;margin:7px 0"><input type="checkbox"> می‌توانم توضیح بدهم مدل چه محدودیت‌هایی دارد.</label>
+      </div>
+    </section>
+    <div class="source-note">منبع آموزشی اصلی: کتاب «ریاضی (۳)»، پایه دوازدهم شاخه فنی‌وحرفه‌ای، کد ۲۱۲۱۲۱، پودمان اول «کاربرد برخی تابع‌ها در زندگی»؛ سازمان پژوهش و برنامه‌ریزی آموزشی. مثال‌های تعرفه برق، چرخ‌وفلک، رشد جمعیت و استهلاک بر اساس مفاهیم و نمونه‌های همان پودمان بازنویسی و آموزشی‌سازی شده‌اند. سناریوی سرویس دیجیتال، فعالیت تکمیلیِ تألیفی پروژه است.</div>
+    <footer class="footer">پروژه آموزشی ریاضی · نسخه اولیه ارائه · ساخته‌شده با HTML، CSS و JavaScript خالص</footer>
+  </main>
+</div>
+<script>
+"use strict";
+const fa = new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
+const en = n => Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+function makeGraph(elId,fn,options){
+  const root=document.getElementById(elId); if(!root)return;
+  const o=Object.assign({xmin:-3,xmax:3,ymin:-2,ymax:6,steps:6,caption:""},options||{});
+  const W=520,H=250,L=42,R=15,T=14,B=30,pw=W-L-R,ph=H-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*pw;
+  const Y=y=>T+(o.ymax-y)/(o.ymax-o.ymin)*ph;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع">';
+  for(let i=0;i<=o.steps;i++){
+    const x=o.xmin+(o.xmax-o.xmin)*i/o.steps, px=X(x);
+    const y=o.ymin+(o.ymax-o.ymin)*i/o.steps, py=Y(y);
+    s+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
+    s+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
+  }
+  if(o.xmin<=0&&o.xmax>=0)s+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
+  if(o.ymin<=0&&o.ymax>=0)s+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+  let d="",active=false;
+  for(let i=0;i<=420;i++){
+    const x=o.xmin+(o.xmax-o.xmin)*i/420;
+    let y;
+    try{y=fn(x)}catch(e){y=NaN}
+    if(!Number.isFinite(y)||y<o.ymin-20||y>o.ymax+20){active=false;continue}
+    d+=(active?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2); active=true;
+  }
+  s+='<path class="graph-curve" d="'+d+'"/>';
+  if(o.points){for(const p of o.points){s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="'+(p[2]?"#65d5e8":"#0d1628")+'" stroke="#65d5e8" stroke-width="2"/>'}}
+  s+='<text class="graph-label" x="'+(L+pw-3)+'" y="'+(H-7)+'" text-anchor="end">x</text><text class="graph-label" x="'+(L+8)+'" y="'+(T+10)+'">y</text></svg>';
+  root.innerHTML=s;
+}
+makeGraph("graph-constant",()=>5,{xmin:-2,xmax:4,ymin:0,ymax:7});
+makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,points:[[-1,0,true],[2,3,true]]});
+makeGraph("graph-trig",x=>10+10*Math.sin(x),{xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,steps:8});
+makeGraph("graph-growth",x=>Math.pow(3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+makeGraph("graph-decay",x=>Math.pow(1/3,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+function updateUsage(){
+  const x=Number(document.getElementById("usage").value); let y,rule;
+  if(x<10){y=0;rule="ضابطه اول: 0";}
+  else if(x<100){y=5*x;rule="ضابطه دوم: 5x";}
+  else{y=12*x;rule="ضابطه سوم: 12x";}
+  document.getElementById("usage-value").textContent=fa.format(x);
+  document.getElementById("usage-result").innerHTML=fa.format(y)+" تومان <small>"+rule+"</small>";
+}
+function updateAngle(){
+  const x=Number(document.getElementById("angle").value), h=10+10*Math.sin(x);
+  document.getElementById("angle-value").textContent=fa.format(x)+" رادیان";
+  document.getElementById("height-result").innerHTML=fa.format(h)+" متر <small>ارتفاع کابین از سطح زمین</small>";
+}
+function updateGrowth(){
+  const t=Number(document.getElementById("years-growth").value), p=30*Math.pow(1.02,t);
+  document.getElementById("growth-years-label").textContent=fa.format(t)+" سال";
+  document.getElementById("growth-result").textContent=fa.format(p)+" میلیون نفر";
+}
+function updateDecay(){
+  const n=Number(document.getElementById("years-decay").value), v=50*Math.pow(.65,n);
+  document.getElementById("decay-years-label").textContent=fa.format(n)+" سال";
+  document.getElementById("decay-result").textContent=fa.format(v)+" میلیون تومان";
+}
+document.getElementById("usage").addEventListener("input",updateUsage);
+document.getElementById("angle").addEventListener("input",updateAngle);
+document.getElementById("years-growth").addEventListener("input",updateGrowth);
+document.getElementById("years-decay").addEventListener("input",updateDecay);
+updateUsage();updateAngle();updateGrowth();updateDecay();
+
+const questions={
+review:[
+ {level:"آسان",q:"تابع f(x)=5 برای هر ورودی مجاز چه خروجی‌ای دارد؟",a:["۵","x","۰"],correct:0,why:"تابع ثابت همیشه همان عدد ثابت ۵ را برمی‌گرداند."},
+ {level:"متوسط",q:"شیب خط گذرنده از A(−1,0) و B(2,3) کدام است؟",a:["۰","۱","۳"],correct:1,why:"m=(3−0)/(2−(−1))=3/3=1."},
+ {level:"چالشی",q:"در دامنه {−1,1,3} برای f(x)=2x−1 چند نقطه روی نمودار داریم؟",a:["یک نقطه","دو نقطه","سه نقطه"],correct:2,why:"هر سه عدد عضو دامنه‌اند و هر ورودی دقیقاً یک خروجی دارد؛ پس سه نقطه داریم."}
+],
+piecewise:[
+ {level:"آسان",q:"اگر 0≤x<10 باشد، هزینه طبق مدل آموزشی برق چقدر است؟",a:["۰","5x","12x"],correct:0,why:"در بازه اول مصرف رایگان است و ضابطه برابر صفر است."},
+ {level:"متوسط",q:"برای x=70 کدام ضابطه را انتخاب می‌کنیم؟",a:["۰","5x","12x"],correct:1,why:"عدد ۷۰ در بازه 10≤x<100 قرار دارد؛ پس ضابطه دوم انتخاب می‌شود."},
+ {level:"چالشی",q:"طبق مدل، f(100) کدام مقدار است؟",a:["۵۰۰","۱۰۰۰","۱۲۰۰"],correct:2,why:"عدد ۱۰۰ در بازه سوم قرار می‌گیرد؛ f(100)=12×100=1200."}
+],
+trig:[
+ {level:"آسان",q:"در تابع h(x)=10+10sin(x)، زاویه x با چه واحدی در نظر گرفته می‌شود؟",a:["درجه","رادیان","متر"],correct:1,why:"در این پودمان، متغیر تابع مثلثاتی طبق قرارداد برحسب رادیان است."},
+ {level:"متوسط",q:"ارتفاع کابین در زاویه x=0 چقدر است؟",a:["۰ متر","۱۰ متر","۲۰ متر"],correct:1,why:"sin(0)=0، بنابراین h(0)=10+10×0=10."},
+ {level:"چالشی",q:"بیشترین ارتفاع مدل چرخ‌وفلک با شعاع ۱۰ و مرکز در ارتفاع ۱۰ متر چقدر است؟",a:["۱۰ متر","۱۵ متر","۲۰ متر"],correct:2,why:"بیشترین مقدار sin برابر ۱ است؛ پس h=10+10×1=20 متر."}
+],
+exponential:[
+ {level:"آسان",q:"نمودار y=3ˣ با افزایش x چه رفتاری دارد؟",a:["صعودی","نزولی","ثابت"],correct:0,why:"چون پایه ۳ بزرگ‌تر از ۱ است، تابع نمایی صعودی است."},
+ {level:"متوسط",q:"مقدار 3⁰ کدام است؟",a:["۰","۱","۳"],correct:1,why:"هر عدد مثبت و ناصفر به توان صفر برابر ۱ است."},
+ {level:"چالشی",q:"اگر پایه تابع نمایی بین صفر و یک باشد، با افزایش x چه اتفاقی می‌افتد؟",a:["تابع افزایش می‌یابد","تابع کاهش می‌یابد","تابع ثابت می‌ماند"],correct:1,why:"وقتی 0<a<1 باشد، هر بار ضرب در a مقدار را کوچک‌تر می‌کند؛ پس تابع نزولی است."}
+]
+};
+document.querySelectorAll(".quiz-area").forEach(area=>{
+ const key=area.dataset.quizGroup, data=questions[key]; if(!data)return;
+ const section=document.createElement("section");section.className="section";
+ section.innerHTML='<div class="section-head"><div><h2>آزمون همین درس</h2><p>اول پاسخ را انتخاب کن؛ بعد دکمه بررسی را بزن.</p></div><span class="section-tag">آسان · متوسط · چالشی</span></div>';
+ const grid=document.createElement("div");grid.className="quiz-grid";
+ data.forEach((q,index)=>{
+  const card=document.createElement("article");card.className="quiz";card.dataset.answer=String(q.correct);
+  const level=document.createElement("span");level.className="level";level.textContent=q.level;
+  const title=document.createElement("h4");title.textContent=q.q;
+  card.append(level,title);
+  q.a.forEach((option,i)=>{
+   const b=document.createElement("button");b.type="button";b.className="option";b.textContent=String.fromCharCode(1776+i)+") "+option;b.dataset.index=String(i);
+   b.addEventListener("click",()=>{card.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");card.dataset.selected=String(i);});
+   card.appendChild(b);
+  });
+  const check=document.createElement("button");check.type="button";check.className="check-btn";check.textContent="بررسی پاسخ";
+  const feedback=document.createElement("div");feedback.className="feedback";feedback.setAttribute("aria-live","polite");
+  check.addEventListener("click",()=>{
+   if(card.dataset.selected===undefined){feedback.textContent="ابتدا یک گزینه را انتخاب کن.";return;}
+   const selected=Number(card.dataset.selected),correct=Number(card.dataset.answer);
+   card.querySelectorAll(".option").forEach((b,i)=>{b.classList.toggle("correct",i===correct);b.classList.toggle("wrong",i===selected&&selected!==correct);});
+   feedback.textContent=(selected===correct?"درست است. ":"هنوز درست نیست. ")+q.why;
+  });
+  card.append(check,feedback);grid.appendChild(card);
+ });
+ section.appendChild(grid);area.appendChild(section);
+});
+const navLinks=[...document.querySelectorAll(".nav-link")];
+const anchors=navLinks.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));}});
+},{rootMargin:"-25% 0px -65% 0px"});
+anchors.forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
