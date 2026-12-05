@@ -104,6 +104,23 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
 @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:4px;padding:10px}.sidebar-title,.sidebar-note{display:none}.nav-link{min-width:0;font-size:12px;padding:8px 9px;margin:0;overflow-wrap:anywhere}.nav-link span{width:20px;height:20px;flex:0 0 20px}.hero-orbit{opacity:.25;left:-20px}}
 @media(max-width:700px){.layout{width:100%;padding:14px 12px 36px;gap:12px}.topbar{padding:10px 14px}.top-actions{display:none}.brand{gap:9px}.brand-mark{width:36px;height:36px;flex:0 0 36px}.brand small{font-size:10px}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.nav-link{font-size:11px;padding:7px 8px}.hero{padding:24px 18px;min-height:250px}.hero-orbit{width:110px;height:110px;top:auto;bottom:-25px;left:-22px;opacity:.16}.hero-orbit:before{inset:14px}.hero-orbit:after{inset:30px}.hero-content{max-width:none}.hero h1{font-size:clamp(25px,7vw,34px);line-height:1.55}.hero p{font-size:13px;overflow-wrap:anywhere}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{width:100%}.grid-2,.grid-3,.quiz-grid{grid-template-columns:minmax(0,1fr)}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.card{padding:16px}.section-head h2{font-size:20px}.formula{font-size:16px;padding:10px}.graph-wrap{max-width:100%;overflow:hidden}.table-wrap{max-width:100%}.metric{padding:11px}.metric strong{font-size:18px}.metric span{font-size:10px}}
 @media(max-width:380px){.layout{padding-right:9px;padding-left:9px}.sidebar{grid-template-columns:minmax(0,1fr)}.hero{padding:20px 15px}.section-head h2{font-size:18px}.formula{font-size:14px}}
+
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lab-field{display:block;color:var(--muted);font-size:12px;margin:10px 0}
+.lab-field input{display:block;width:100%;min-width:0;margin-top:5px;background:#0d1628;border:1px solid #3a4b6c;border-radius:10px;padding:10px;color:var(--text);outline:none}
+.lab-input-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lab-button{border:0;border-radius:11px;padding:10px 16px;margin-top:10px;background:linear-gradient(135deg,var(--cyan),#a3edda);color:#101729;font-weight:800}
+.lab-button.secondary{background:#293957;border:1px solid #415274;color:var(--text)}
+.lab-graph{margin-top:12px;min-width:0;background:#0d1628;border:1px solid #293b5c;border-radius:14px;padding:8px}
+.lab-graph svg{display:block;width:100%;height:auto;max-height:360px}
+.lab-graph.pick-graph svg{cursor:crosshair;touch-action:manipulation}
+.lab-status{min-height:26px;margin:8px 0;color:var(--muted);font-size:12px}
+.lab-equation{direction:ltr;unicode-bidi:isolate;text-align:center;color:var(--lime);font-size:22px;font-weight:800;margin:12px 0}
+.lab-table{width:100%;min-width:0;margin-top:12px}
+.lab-table th,.lab-table td{padding:7px;font-size:12px}
+.lab-hint{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:700px){.lab-grid{grid-template-columns:minmax(0,1fr)}.lab-input-row{gap:8px}.lab-field input{padding:9px}.lab-equation{font-size:19px}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -119,6 +136,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
     <a class="nav-link" href="#piecewise"><span>۲</span>تابع چندضابطه‌ای</a>
     <a class="nav-link" href="#trig"><span>۳</span>تابع مثلثاتی</a>
     <a class="nav-link" href="#exponential"><span>۴</span>تابع نمایی</a>
+    <a class="nav-link" href="#function-lab"><span>۵</span>رسم نمودار و معادله</a>
   </aside>
   <main>
     <section class="hero" id="home">
@@ -131,7 +149,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
       </div>
     </section>
     <section class="section" id="review">
-      <div class="section-head"><div><h2>۱. مرور: تابع، تابع ثابت و تابع خطی</h2><p>پیش‌نیازهایی که در جزوه کلاس آمده‌اند.</p></div><span class="section-tag">پایه حل تمرین‌ها</span></div>
+      <div class="section-head"><div><h2>۱. مرور: تابع، تابع ثابت و تابع خطی</h2><p>تعریف تابع، تابع ثابت و تابع خطی</p></div><span class="section-tag">پایه حل تمرین‌ها</span></div>
       <div class="grid-2">
         <article class="card">
           <h3>تابع چیست؟</h3>
@@ -140,7 +158,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
           <h3>تابع ثابت</h3><p>خروجی تابع برای تمام ورودی‌های مجاز یک عدد ثابت است.</p>
           <div class="formula">f(x) = 5</div>
           <div class="graph-wrap"><div id="graph-constant"></div><div class="graph-caption">نمودار تابع ثابت؛ خطی موازی محور x است.</div></div>
-          <h3 style="margin-top:18px">نمونه جزوه: F(m)=5</h3>
+          <h3 style="margin-top:18px">مثال: F(m)=5</h3>
           <div class="table-wrap"><table><thead><tr><th>دامنه</th><th>شکل نمودار</th><th>وضعیت مرزها</th></tr></thead><tbody>
           <tr><td>(۰،۲)</td><td>قطعه افقی y=5</td><td>هر دو سر باز</td></tr>
           <tr><td>[−۱،۱]</td><td>قطعه افقی y=5</td><td>هر دو سر بسته</td></tr>
@@ -153,13 +171,13 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
           <p>برای تعیین معادله خط، دو نقطه از آن کافی است. شیب، میزان تغییر y به ازای تغییر x را نشان می‌دهد.</p>
           <div class="formula">m = (y₂ − y₁) / (x₂ − x₁)</div>
           <div class="formula">y − y₁ = m(x − x₁)</div>
-          <p><b>مثال جزوه:</b> خطی که از A(−1,0) و B(2,3) می‌گذرد.</p>
+          <p><b>مثال:</b> خطی که از A(−1,0) و B(2,3) می‌گذرد.</p>
           <ol class="steps"><li>شیب: m = (3−0) ÷ (2−(−1)) = 1</li><li>جای‌گذاری A: y−0 = 1(x+1)</li><li>معادله: y = x+1</li></ol>
           <div class="graph-wrap"><div id="graph-linear"></div><div class="graph-caption">نمودار معادله y = x + 1</div></div>
         </article>
       </div>
       <article class="card" style="margin-top:14px">
-        <h3>نمونه جزوه: رسم f(x)=2x−1 برای دامنه‌های مختلف</h3>
+        <h3>رسم f(x)=2x−1 برای دامنه‌های مختلف</h3>
         <p>قانون تابع ثابت است؛ فقط دامنه تغییر می‌کند. در بازه باز، نقطه انتهایی توخالی و در بازه بسته، نقطه انتهایی توپر است. برای دامنه مجموعه‌ای، فقط نقاط متناظر را رسم می‌کنیم.</p>
         <div class="grid-3">
           <div><div class="formula">−1 &lt; x ≤ 2</div><p>بازه از −۱ باز تا ۲ بسته است.</p></div>
@@ -281,6 +299,58 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,213,232,.12)}
       <div class="quiz-area" data-quiz-group="exponential"></div>
     </section>
 
+    <section class="section" id="function-lab">
+      <div class="section-head">
+        <div><h2>۵. ابزار رسم نمودار و پیدا کردن معادله</h2><p>تابع را وارد کن تا نمودارش رسم شود؛ یا دو نقطه از یک خط را انتخاب کن تا معادله آن به دست بیاید.</p></div>
+        <span class="section-tag">ابزار تعاملی</span>
+      </div>
+      <div class="lab-grid">
+        <article class="card">
+          <h3>تابع ← نمودار</h3>
+          <label class="lab-field" for="function-expression">تابع برحسب x
+            <input id="function-expression" type="text" value="2x-1" maxlength="80" autocomplete="off" spellcheck="false" dir="ltr">
+          </label>
+          <div class="lab-input-row">
+            <label class="lab-field" for="function-xmin">ابتدای دامنه x
+              <input id="function-xmin" type="number" value="-5" min="-100" max="100" step="any">
+            </label>
+            <label class="lab-field" for="function-xmax">انتهای دامنه x
+              <input id="function-xmax" type="number" value="5" min="-100" max="100" step="any">
+            </label>
+          </div>
+          <button class="lab-button" id="draw-function" type="button">رسم نمودار</button>
+          <p class="lab-status" id="function-error" role="status" aria-live="polite"></p>
+          <div class="lab-graph" id="function-graph" aria-label="نمودار تابع واردشده"></div>
+          <div class="table-wrap" id="function-values"></div>
+          <p class="lab-hint">نمونه‌های قابل ورود: 2x-1 ، x^2 ، 2^x ، 10+10sin(x)</p>
+        </article>
+        <article class="card">
+          <h3>نمودار ← معادله خط</h3>
+          <p>روی شبکه دو نقطه از خط کلیک کن؛ یا مختصات آن‌ها را در کادرها بنویس.</p>
+          <div class="lab-graph pick-graph" id="line-picker" aria-label="صفحه مختصات برای انتخاب دو نقطه"></div>
+          <div class="lab-input-row">
+            <label class="lab-field" for="line-x1">x نقطه اول
+              <input id="line-x1" type="number" value="-1" step="any">
+            </label>
+            <label class="lab-field" for="line-y1">y نقطه اول
+              <input id="line-y1" type="number" value="0" step="any">
+            </label>
+            <label class="lab-field" for="line-x2">x نقطه دوم
+              <input id="line-x2" type="number" value="2" step="any">
+            </label>
+            <label class="lab-field" for="line-y2">y نقطه دوم
+              <input id="line-y2" type="number" value="3" step="any">
+            </label>
+          </div>
+          <button class="lab-button" id="solve-line" type="button">پیدا کردن معادله</button>
+          <button class="lab-button secondary" id="reset-line" type="button">پاک کردن و انتخاب دوباره</button>
+          <div id="line-result" aria-live="polite">
+            <div class="lab-equation">y = x + 1</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <div class="source-note">منبع: کتاب «ریاضی (۳)»، پایه دوازدهم فنی‌وحرفه‌ای، کد ۲۱۲۱۲۱، پودمان اول: «کاربرد برخی تابع‌ها در زندگی».</div>
   </main>
 </div>
@@ -320,6 +390,286 @@ makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,points:[[-1,0,tru
 makeGraph("graph-trig",x=>10+10*Math.sin(x),{xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,steps:8});
 makeGraph("graph-growth",x=>Math.pow(2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
 makeGraph("graph-decay",x=>Math.pow(1/2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+function normalizeMathExpression(value){
+  const digits={"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+  let text=String(value||"").replace(/[۰-۹٠-٩]/g,ch=>digits[ch]).replace(/[−–]/g,"-").replace(/×/g,"*").replace(/÷/g,"/").replace(/٫/g,".");
+  text=text.replace(/^\s*(?:f\s*\(\s*x\s*\)|y)\s*=\s*/i,"").replace(/π/g,"pi");
+  return text.trim();
+}
+function parseMathExpression(source){
+  if(source.length===0||source.length>80)throw new Error("تابع را وارد کن؛ طول عبارت حداکثر ۸۰ نویسه باشد.");
+  const parts=source.match(/(?:\d+(?:\.\d*)?|\.\d+)|[A-Za-z]+|[()+\-*/^]/g)||[];
+  if(parts.join("")!==source.replace(/\s+/g,""))throw new Error("در عبارت، نماد یا نویسه نامعتبر وجود دارد.");
+  const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,exp:Math.exp};
+  const tokens=[];
+  for(let i=0;i<parts.length;i++){
+    const current=parts[i],previous=parts[i-1];
+    if(previous){
+      const prevEnd=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(previous)||previous===")"||["x","pi","e"].includes(previous);
+      const currStart=/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(current)||/^[A-Za-z]+$/.test(current)||current==="(";
+      const isFunctionCall=Object.prototype.hasOwnProperty.call(funcs,previous)&&current==="(";
+      if(prevEnd&&currStart&&!isFunctionCall)tokens.push("*");
+    }
+    tokens.push(current);
+  }
+  let index=0;
+  const peek=()=>tokens[index];
+  const take=()=>tokens[index++];
+  function primary(){
+    const token=take();
+    if(token===undefined)throw new Error("عبارت کامل نیست.");
+    if(token==="("){
+      const inner=addition();
+      if(take()!==")")throw new Error("یکی از پرانتزها بسته نشده است.");
+      return inner;
+    }
+    if(/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(token)){
+      const number=Number(token);
+      if(!Number.isFinite(number))throw new Error("عدد واردشده معتبر نیست.");
+      return ()=>number;
+    }
+    if(/^[A-Za-z]+$/.test(token)){
+      if(token==="x")return x=>x;
+      if(token==="pi")return ()=>Math.PI;
+      if(token==="e")return ()=>Math.E;
+      if(Object.prototype.hasOwnProperty.call(funcs,token)){
+        if(take()!=="(")throw new Error("بعد از نام تابع باید پرانتز قرار بگیرد؛ مانند sin(x).");
+        const argument=addition();
+        if(take()!==")")throw new Error("پرانتز تابع بسته نشده است.");
+        return x=>funcs[token](argument(x));
+      }
+      throw new Error("این نام تابع پشتیبانی نمی‌شود: "+token);
+    }
+    throw new Error("ساختار عبارت ریاضی درست نیست.");
+  }
+  function power(){
+    const left=primary();
+    if(peek()==="^"){
+      take();
+      const right=unary();
+      return x=>Math.pow(left(x),right(x));
+    }
+    return left;
+  }
+  function unary(){
+    if(peek()==="+"){take();return unary();}
+    if(peek()==="-"){take();const item=unary();return x=>-item(x);}
+    return power();
+  }
+  function multiplication(){
+    let left=unary();
+    while(peek()==="*"||peek()==="/"){
+      const op=take(),right=unary(),previous=left;
+      left=op==="*"?x=>previous(x)*right(x):x=>previous(x)/right(x);
+    }
+    return left;
+  }
+  function addition(){
+    let left=multiplication();
+    while(peek()==="+"||peek()==="-"){
+      const op=take(),right=multiplication(),previous=left;
+      left=op==="+"?x=>previous(x)+right(x):x=>previous(x)-right(x);
+    }
+    return left;
+  }
+  const fn=addition();
+  if(index!==tokens.length)throw new Error("بخشی از عبارت قابل خواندن نیست.");
+  return fn;
+}
+function axisNumber(value){
+  if(Math.abs(value)<1e-9)return "0";
+  return Number(value.toFixed(2)).toString();
+}
+function buildFunctionSvg(fn,xmin,xmax){
+  const W=520,H=310,L=48,R=18,T=18,B=34,pw=W-L-R,ph=H-T-B;
+  const samples=[],count=700;
+  for(let i=0;i<=count;i++){
+    const x=xmin+(xmax-xmin)*i/count;
+    let y;
+    try{y=fn(x);}catch(error){y=NaN;}
+    if(Number.isFinite(y)&&Math.abs(y)<100000000)samples.push({x,y});
+    else samples.push({x,y:NaN});
+  }
+  const valid=samples.filter(p=>Number.isFinite(p.y));
+  if(valid.length<2)throw new Error("برای این دامنه نقطه قابل رسم پیدا نشد.");
+  let minY=Math.min(0,...valid.map(p=>p.y)),maxY=Math.max(0,...valid.map(p=>p.y));
+  let span=maxY-minY;
+  if(!Number.isFinite(span)||span>100000000)throw new Error("محدوده خروجی برای رسم بیش از حد بزرگ است؛ دامنه x را کوچک‌تر کن.");
+  const pad=span===0?1:span*.1;
+  minY-=pad;maxY+=pad;
+  const X=x=>L+(x-xmin)/(xmax-xmin)*pw;
+  const Y=y=>T+(maxY-y)/(maxY-minY)*ph;
+  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع واردشده">';
+  for(let i=0;i<=6;i++){
+    const x=xmin+(xmax-xmin)*i/6,y=minY+(maxY-minY)*i/6,px=X(x),py=Y(y);
+    svg+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
+    svg+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
+    svg+='<text class="graph-label" x="'+px+'" y="'+(H-10)+'" text-anchor="middle">'+axisNumber(x)+'</text>';
+    svg+='<text class="graph-label" x="'+(L-7)+'" y="'+(py+3)+'" text-anchor="end">'+axisNumber(y)+'</text>';
+  }
+  if(xmin<=0&&xmax>=0)svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
+  if(minY<=0&&maxY>=0)svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+  let path="",active=false;
+  for(const point of samples){
+    if(!Number.isFinite(point.y)||point.y<minY||point.y>maxY){active=false;continue;}
+    path+=(active?" L ":" M ")+X(point.x).toFixed(2)+" "+Y(point.y).toFixed(2);
+    active=true;
+  }
+  svg+='<path class="graph-curve" d="'+path+'"/>';
+  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text>';
+  svg+='<text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
+  return {svg,minY,maxY};
+}
+function renderFunctionValues(fn,xmin,xmax){
+  const root=document.getElementById("function-values");
+  root.textContent="";
+  const table=document.createElement("table");
+  table.className="lab-table";
+  const head=document.createElement("thead"),headRow=document.createElement("tr");
+  ["x","f(x)"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);});
+  head.appendChild(headRow);
+  const body=document.createElement("tbody");
+  for(let i=0;i<5;i++){
+    const x=xmin+(xmax-xmin)*i/4;
+    let y;
+    try{y=fn(x);}catch(error){y=NaN;}
+    const tr=document.createElement("tr");
+    [axisNumber(x),Number.isFinite(y)?axisNumber(y):"تعریف‌نشده"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.appendChild(td);});
+    body.appendChild(tr);
+  }
+  table.append(head,body);root.appendChild(table);
+}
+function drawEnteredFunction(){
+  const error=document.getElementById("function-error");
+  error.textContent="";
+  try{
+    const expression=normalizeMathExpression(document.getElementById("function-expression").value);
+    const xmin=Number(document.getElementById("function-xmin").value);
+    const xmax=Number(document.getElementById("function-xmax").value);
+    if(!Number.isFinite(xmin)||!Number.isFinite(xmax)||xmin>=xmax)throw new Error("ابتدا و انتهای دامنه را درست وارد کن.");
+    if(xmin< -100||xmax>100||xmax-xmin>100)throw new Error("دامنه x باید در محدوده ۱۰۰ تا منفی ۱۰۰ و با فاصله حداکثر ۱۰۰ باشد.");
+    const fn=parseMathExpression(expression);
+    const graph=buildFunctionSvg(fn,xmin,xmax);
+    document.getElementById("function-graph").innerHTML=graph.svg;
+    renderFunctionValues(fn,xmin,xmax);
+  }catch(errorValue){
+    document.getElementById("function-graph").textContent="";
+    document.getElementById("function-values").textContent="";
+    error.textContent=errorValue instanceof Error?errorValue.message:"خطا در رسم نمودار.";
+  }
+}
+function formatScalar(value){
+  if(Math.abs(value)<1e-9)return "0";
+  for(let denominator=1;denominator<=100;denominator++){
+    const numerator=Math.round(value*denominator);
+    if(Math.abs(numerator/denominator-value)<1e-8){
+      const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+      const divisor=gcd(numerator,denominator)||1;
+      return denominator/divisor===1?String(numerator/divisor):(numerator/divisor)+"/"+(denominator/divisor);
+    }
+  }
+  return Number(value.toFixed(3)).toString();
+}
+function lineEquation(m,b){
+  if(Math.abs(m)<1e-9)return "y = "+formatScalar(b);
+  let term;
+  if(Math.abs(m-1)<1e-9)term="x";
+  else if(Math.abs(m+1)<1e-9)term="-x";
+  else term=formatScalar(m)+"x";
+  if(Math.abs(b)<1e-9)return "y = "+term;
+  return "y = "+term+(b>0?" + ":" - ")+formatScalar(Math.abs(b));
+}
+const lineState=[];
+function renderLinePicker(){
+  const root=document.getElementById("line-picker");
+  const W=520,H=360,L=48,R=18,T=16,B=38,pw=W-L-R,ph=H-T-B;
+  const X=x=>L+(x+5)/10*pw,Y=y=>T+(5-y)/10*ph;
+  let svg='<svg id="line-picker-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="برای انتخاب نقاط روی صفحه مختصات کلیک کن">';
+  for(let i=-5;i<=5;i++){
+    svg+='<line class="graph-grid" x1="'+X(i)+'" y1="'+T+'" x2="'+X(i)+'" y2="'+(T+ph)+'"/>';
+    svg+='<line class="graph-grid" x1="'+L+'" y1="'+Y(i)+'" x2="'+(L+pw)+'" y2="'+Y(i)+'"/>';
+    svg+='<text class="graph-label" x="'+X(i)+'" y="'+(H-13)+'" text-anchor="middle">'+i+'</text>';
+    if(i!==0)svg+='<text class="graph-label" x="'+(L-9)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+i+'</text>';
+  }
+  svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
+  svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+  if(lineState.length===2&&Math.abs(lineState[1].x-lineState[0].x)>1e-9){
+    const m=(lineState[1].y-lineState[0].y)/(lineState[1].x-lineState[0].x);
+    const b=lineState[0].y-m*lineState[0].x;
+    svg+='<path class="graph-curve" d="M '+X(-5)+' '+Y(m*(-5)+b)+' L '+X(5)+' '+Y(m*5+b)+'"/>';
+  }
+  lineState.forEach((point,index)=>{
+    svg+='<circle cx="'+X(point.x)+'" cy="'+Y(point.y)+'" r="6" fill="#65d5e8" stroke="#0d1628" stroke-width="2"/>';
+    svg+='<text class="graph-label" x="'+(X(point.x)+9)+'" y="'+(Y(point.y)-9)+'">'+(index+1)+'</text>';
+  });
+  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text><text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
+  root.innerHTML=svg;
+  const chart=document.getElementById("line-picker-svg");
+  chart.addEventListener("click",event=>{
+    const rect=chart.getBoundingClientRect();
+    const px=(event.clientX-rect.left)/rect.width*W,py=(event.clientY-rect.top)/rect.height*H;
+    const x=Math.max(-5,Math.min(5,Math.round((px-L)/pw*10-5)));
+    const y=Math.max(-5,Math.min(5,Math.round(5-(py-T)/ph*10)));
+    if(lineState.length===2)lineState.length=0;
+    lineState.push({x,y});
+    const index=lineState.length;
+    document.getElementById("line-x"+index).value=String(x);
+    document.getElementById("line-y"+index).value=String(y);
+    renderLinePicker();
+    if(lineState.length===2)solveLineFromInputs();
+  });
+}
+function solveLineFromInputs(){
+  const result=document.getElementById("line-result");
+  result.textContent="";
+  const x1=Number(document.getElementById("line-x1").value);
+  const y1=Number(document.getElementById("line-y1").value);
+  const x2=Number(document.getElementById("line-x2").value);
+  const y2=Number(document.getElementById("line-y2").value);
+  if(![x1,y1,x2,y2].every(Number.isFinite)){
+    result.textContent="مختصات هر چهار مقدار را وارد کن.";
+    return;
+  }
+  if(Math.abs(x2-x1)<1e-9){
+    result.textContent="این دو نقطه خط عمودی می‌سازند؛ خط عمودی تابعی به شکل y=f(x) نیست.";
+    lineState.splice(0,lineState.length,{x:x1,y:y1},{x:x2,y:y2});
+    renderLinePicker();
+    return;
+  }
+  const m=(y2-y1)/(x2-x1),b=y1-m*x1;
+  const equation=document.createElement("div");
+  equation.className="lab-equation";
+  equation.textContent=lineEquation(m,b);
+  result.appendChild(equation);
+  const steps=document.createElement("ol");
+  steps.className="steps";
+  const items=[
+    "شیب: m = ("+formatScalar(y2)+" − "+formatScalar(y1)+") ÷ ("+formatScalar(x2)+" − "+formatScalar(x1)+") = "+formatScalar(m),
+    "عرض از مبدأ: b = y₁ − m×x₁ = "+formatScalar(y1)+" − ("+formatScalar(m)+"×"+formatScalar(x1)+") = "+formatScalar(b),
+    "معادله خط: "+lineEquation(m,b)
+  ];
+  items.forEach(text=>{
+    const li=document.createElement("li");
+    li.textContent=text;
+    steps.appendChild(li);
+  });
+  result.appendChild(steps);
+  lineState.splice(0,lineState.length,{x:x1,y:y1},{x:x2,y:y2});
+  renderLinePicker();
+}
+document.getElementById("draw-function").addEventListener("click",drawEnteredFunction);
+document.getElementById("function-expression").addEventListener("keydown",event=>{if(event.key==="Enter")drawEnteredFunction();});
+document.getElementById("solve-line").addEventListener("click",solveLineFromInputs);
+document.getElementById("reset-line").addEventListener("click",()=>{
+  lineState.length=0;
+  ["line-x1","line-y1","line-x2","line-y2"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("line-result").textContent="دو نقطه روی شبکه انتخاب کن یا مختصاتشان را وارد کن.";
+  renderLinePicker();
+});
+renderLinePicker();
+solveLineFromInputs();
+drawEnteredFunction();
+
 function makePiecewiseGraph(){
  const root=document.getElementById("graph-piecewise");if(!root)return;
  const W=520,H=280,L=48,R=18,T=14,B=34,pw=W-L-R,ph=H-T-B;
