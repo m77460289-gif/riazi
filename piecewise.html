@@ -35,18 +35,18 @@
     <div class="content-section"><div class="grid-2">
         <article class="card">
           <h3>مفهوم اصلی</h3>
-          <p>ممکن است یک ورودی در یک بازه با یک قانون و در بازه‌ای دیگر با قانون متفاوت محاسبه شود. برای محاسبه f(x)، اول جای x را در دامنه مشخص می‌کنیم و بعد قانون همان بازه را به کار می‌بریم.</p>
+          <p>در تابع چندضابطه‌ای، فرمول به بازه‌ای بستگی دارد که x در آن قرار گرفته است. اول بازه را پیدا کن، بعد همان فرمول را به کار ببر.</p>
           <div class="formula">f(x) = { قانون اول، در بازه اول<br>قانون دوم، در بازه دوم }</div>
-          <div class="callout">نکته رسم: هر ضابطه را فقط روی بازه خودش رسم کن؛ سپس همه قسمت‌ها را در یک دستگاه مختصات نشان بده.</div>
-          <h3>مثال کتاب: تعرفه فرضی برق</h3>
-          <p>در الگوی آموزشی کتاب، مصرف کمتر از ۱۰ کیلووات‌ساعت رایگان است؛ از ۱۰ تا کمتر از ۱۰۰، هر واحد ۵۰ تومان و از ۱۰۰ تا ۵۰۰، هر واحد ۱۲۰ تومان محاسبه می‌شود.</p>
+          <div class="callout">هر قسمت را فقط در بازهٔ خودش رسم کن. در پایان، همهٔ قسمت‌ها روی یک نمودار قرار می‌گیرند.</div>
+          <h3>مثال: هزینهٔ فرضی برق</h3>
+          <p>فرض کن مصرف تا ۱۰ کیلووات‌ساعت رایگان باشد؛ از ۱۰ تا کمتر از ۱۰۰، هر واحد ۵۰ تومان و از ۱۰۰ تا ۵۰۰، هر واحد ۱۲۰ تومان حساب شود.</p>
         </article>
         <article class="card">
           <h3>قانون تابع هزینه</h3>
           <div class="formula">f(x) =<br>0 &nbsp;&nbsp; اگر 0 ≤ x &lt; 10<br>50x &nbsp;&nbsp; اگر 10 ≤ x &lt; 100<br>120x &nbsp;&nbsp; اگر 100 ≤ x ≤ 500</div>
           <p>دامنه این مدل [۰،۵۰۰] است. x میزان مصرف و f(x) هزینه فرضی برحسب تومان است.</p>
           <div class="table-wrap"><table><thead><tr><th>مصرف x</th><th>هزینه f(x)</th></tr></thead><tbody><tr><td>۵</td><td>۰</td></tr><tr><td>۷۰</td><td>۳۵۰۰</td></tr><tr><td>۱۰۰</td><td>۱۲۰۰۰</td></tr><tr><td>۲۰۰</td><td>۲۴۰۰۰</td></tr></tbody></table></div>
-          <p style="font-size:11px;color:var(--muted)">مقادیر جدول مستقیماً از ضابطه آموزشی بالا محاسبه شده‌اند؛ این تعرفه نمونه درسی است، نه تعرفه واقعی برق.</p>
+          <p style="font-size:11px;color:var(--muted)">این فقط یک مثال برای تمرین است و تعرفهٔ واقعی برق نیست.</p>
         </article>
       </div>
       <article class="card" style="margin-top:14px">
@@ -56,14 +56,14 @@
       </article>
       <article class="card" style="margin-top:14px">
         <h3>محاسبه‌گر تابع چندضابطه‌ای</h3>
-        <p>مقدار مصرف را تغییر بده و ببین کدام ضابطه انتخاب می‌شود.</p>
+        <p>مقدار مصرف را عوض کن و نتیجه را ببین.</p>
         <div class="control">
           <div class="control-row"><label for="usage">مصرف برق (x)</label><b id="usage-value">۷۰</b></div>
           <input id="usage" type="range" min="0" max="500" step="1" value="70">
           <div class="result" id="usage-result">۳۵۰۰ تومان <small>ضابطه دوم: 50x</small></div>
         </div>
       </article>
-      <div class="quiz-area" data-quiz-group="piecewise"></div></div><p class="source-note">منبع: کتاب ریاضی (۳)، پودمان اول.</p>
+      <div class="quiz-area" data-quiz-group="piecewise"></div></div>
   </main>
 </body>
 </html>
