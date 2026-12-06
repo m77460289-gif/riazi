@@ -1,59 +1,55 @@
 "use strict";
 const fa = new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2});
 function makeGraph(elId,fn,options){
-  const root=document.getElementById(elId); if(!root)return;
-  const o=Object.assign({xmin:-3,xmax:3,ymin:-2,ymax:6,steps:6,caption:""},options||{});
-  const W=520,H=250,L=42,R=15,T=14,B=30,pw=W-L-R,ph=H-T-B;
-  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*pw;
-  const Y=y=>T+(o.ymax-y)/(o.ymax-o.ymin)*ph;
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع">';
-  for(let i=0;i<=o.steps;i++){
-    const x=o.xmin+(o.xmax-o.xmin)*i/o.steps, px=X(x);
-    const y=o.ymin+(o.ymax-o.ymin)*i/o.steps, py=Y(y);
-    s+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
-    s+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
-  }
-  if(o.xmin<=0&&o.xmax>=0)s+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
-  if(o.ymin<=0&&o.ymax>=0)s+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
-  let d="",active=false;
-  for(let i=0;i<=420;i++){
-    const x=o.xmin+(o.xmax-o.xmin)*i/420;
-    let y;
-    try{y=fn(x)}catch(e){y=NaN}
-    if(!Number.isFinite(y)||y<o.ymin-20||y>o.ymax+20){active=false;continue}
-    d+=(active?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2); active=true;
-  }
-  s+='<path class="graph-curve" d="'+d+'"/>';
-  if(o.points){for(const p of o.points){s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="'+(p[2]?"#65d5e8":"#0d1628")+'" stroke="#65d5e8" stroke-width="2"/>'}}
-  s+='<text class="graph-label" x="'+(L+pw-3)+'" y="'+(H-7)+'" text-anchor="end">x</text><text class="graph-label" x="'+(L+8)+'" y="'+(T+10)+'">y</text></svg>';
-  root.innerHTML=s;
+  const root=document.getElementById(elId);
+  if(!root)return;
+  const o=Object.assign({xmin:-3,xmax:3,ymin:-2,ymax:6,xLabel:"x",yLabel:"y"},options||{});
+  const chart=renderMathChart({
+    xMin:o.xmin,xMax:o.xmax,yMin:o.ymin,yMax:o.ymax,
+    xStep:o.xStep,yStep:o.yStep,xTicks:o.xTicks,yTicks:o.yTicks,
+    ariaLabel:o.ariaLabel||"نمودار تابع",
+    xLabel:o.xLabel,yLabel:o.yLabel,
+    curves:[{fn}],
+    points:(o.points||[]).map((point,index)=>({x:point[0],y:point[1],filled:point[2]!==false,label:point[3]||""}))
+  });
+  root.innerHTML=chart.svg;
 }
-makeGraph("graph-constant",()=>5,{xmin:-2,xmax:4,ymin:0,ymax:7});
-makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,points:[[-1,0,true],[2,3,true]]});
-makeGraph("graph-trig",x=>10+10*Math.sin(x),{xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,steps:8});
-makeGraph("graph-growth",x=>Math.pow(2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
-makeGraph("graph-decay",x=>Math.pow(1/2,x),{xmin:-2,xmax:2,ymin:0,ymax:10});
+makeGraph("graph-constant",()=>5,{xmin:-2,xmax:4,ymin:0,ymax:7,xStep:1,yStep:1});
+makeGraph("graph-linear",x=>x+1,{xmin:-3,xmax:4,ymin:-2,ymax:6,xStep:1,yStep:1,points:[[-1,0,true,"A"],[2,3,true,"B"]]});
+makeGraph("graph-trig",x=>10+10*Math.sin(x),{
+  xmin:0,xmax:Math.PI*2,ymin:0,ymax:22,yStep:5,
+  xTicks:[
+    {value:0,label:"۰"},{value:Math.PI/2,label:"π/۲"},
+    {value:Math.PI,label:"π"},{value:Math.PI*1.5,label:"۳π/۲"},
+    {value:Math.PI*2,label:"۲π"}
+  ],
+  ariaLabel:"نمودار ارتفاع چرخ‌وفلک برحسب زاویه"
+});
+makeGraph("graph-growth",x=>Math.pow(2,x),{xmin:-2,xmax:2,ymin:0,ymax:10,xStep:1,yStep:2});
+makeGraph("graph-decay",x=>Math.pow(1/2,x),{xmin:-2,xmax:2,ymin:0,ymax:10,xStep:1,yStep:2});
 
 function makePiecewiseGraph(){
- const root=document.getElementById("graph-piecewise");if(!root)return;
- const W=520,H=280,L=48,R=18,T=14,B=34,pw=W-L-R,ph=H-T-B;
- const X=x=>L+(x/120)*pw, Y=y=>T+(1-y/15000)*ph;
- let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع چندضابطه‌ای تعرفه برق">';
- for(let i=0;i<=6;i++){
-  const x=i*20,px=X(x),y=i*2500,py=Y(y);
-  s+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
-  s+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
-  s+='<text class="graph-label" x="'+px+'" y="'+(H-12)+'" text-anchor="middle">'+x+'</text>';
-  s+='<text class="graph-label" x="'+(L-8)+'" y="'+(py+3)+'" text-anchor="end">'+(y/1000)+'k</text>';
- }
- s+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
- s+='<path class="graph-curve" d="M '+X(0)+' '+Y(0)+' L '+X(10)+' '+Y(0)+'"/>';
- s+='<path class="graph-curve" d="M '+X(10)+' '+Y(500)+' L '+X(100)+' '+Y(5000)+'"/>';
- s+='<path class="graph-curve" d="M '+X(100)+' '+Y(12000)+' L '+X(120)+' '+Y(14400)+'"/>';
- const dot=(x,y,filled)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.8" fill="'+(filled?"#65d5e8":"#0d1628")+'" stroke="#65d5e8" stroke-width="2"/>';
- s+=dot(0,0,true)+dot(10,0,false)+dot(10,500,true)+dot(100,5000,false)+dot(100,12000,true)+dot(120,14400,true);
- s+='<text class="graph-label" x="'+(L+pw-3)+'" y="'+(H-2)+'" text-anchor="end">مصرف x</text></svg>';
- root.innerHTML=s;
+  const root=document.getElementById("graph-piecewise");
+  if(!root)return;
+  const chart=renderMathChart({
+    xMin:0,xMax:120,yMin:0,yMax:15000,xStep:20,yStep:2500,
+    xLabel:"مصرف (x)",yLabel:"هزینه",
+    ariaLabel:"نمودار تابع چندضابطه‌ای هزینه فرضی برق",
+    curves:[
+      {fn:x=>x<=10?0:NaN},
+      {fn:x=>x>=10&&x<=100?50*x:NaN},
+      {fn:x=>x>=100?120*x:NaN}
+    ],
+    points:[
+      {x:0,y:0,label:"",filled:true},
+      {x:10,y:0,label:"",filled:false},
+      {x:10,y:500,label:"",filled:true},
+      {x:100,y:5000,label:"",filled:false},
+      {x:100,y:12000,label:"",filled:true},
+      {x:120,y:14400,label:"",filled:true}
+    ]
+  });
+  root.innerHTML=chart.svg;
 }
 makePiecewiseGraph();
 
