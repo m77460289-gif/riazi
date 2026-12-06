@@ -93,7 +93,7 @@ function renderMathChart(options) {
 
   (config.points || []).forEach(point => {
     if (!Number.isFinite(point.x) || !Number.isFinite(point.y) || point.x < xMin || point.x > xMax || point.y < yMin || point.y > yMax) return;
-    svg += '<circle class="' + (point.filled === false ? "endpoint-open" : "chart-marker") + '" cx="' + x(point.x) + '" cy="' + y(point.y) + '" r="6"/>';
+    svg += '<circle class="' + (point.filled === false ? "endpoint-open" : "chart-marker endpoint-closed") + '" cx="' + x(point.x) + '" cy="' + y(point.y) + '" r="6"/>';
     if (point.label) {
       svg += '<text class="chart-point-label" x="' + (x(point.x) + 10) + '" y="' + (y(point.y) - 10) + '">' + escape(point.label) + '</text>';
     }
