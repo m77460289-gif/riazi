@@ -27,6 +27,7 @@ jobs:
         run: |
           set -e
           node --check assets/site.js
+          node --check assets/graph.js
           node --check assets/lesson.js
           node --check assets/tools.js
           node tests/site-smoke-test.cjs
