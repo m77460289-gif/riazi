@@ -63,11 +63,18 @@ button{cursor:pointer}
 .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
 .steps li{counter-increment:step;position:relative;padding:7px 38px 7px 0;color:#405266;font-size:13px}
 .steps li:before{content:counter(step);position:absolute;right:0;top:8px;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#edf3f6;color:var(--brand);font-size:11px;font-weight:800}
-.graph-wrap,.lab-graph{min-width:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:9px}
-.graph-wrap svg,.lab-graph svg{display:block;width:100%;height:auto;max-height:340px}
+.graph-wrap,.lab-graph{min-width:0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.graph-wrap svg,.lab-graph svg{display:block;width:100%;max-width:100%;height:auto}
+.math-chart{font-family:Tahoma,Arial,sans-serif;overflow:visible}
+.chart-background{fill:#fff}
+.chart-tick{stroke:#8b989d;stroke-width:1.1}
+.chart-tick-label{font-size:12px;fill:#586970}
+.chart-axis-label{font-size:13px;font-weight:700;fill:#314d58}
+.chart-marker{fill:#28756e;stroke:#fff;stroke-width:2.5}
+.chart-point-label{fill:#244b50;font-size:13px;font-weight:700}
 .graph-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:7px}
-.graph-grid{stroke:#e6ebf0;stroke-width:1}.graph-axis{stroke:#7d8d9a;stroke-width:1.5}.graph-curve{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.graph-label{fill:#6c7b89;font-size:10px}
-.graph-wrap circle[fill="#0d1628"],.lab-graph circle[fill="#0d1628"]{fill:#fff!important}
+.graph-grid{stroke:#e8ece9;stroke-width:1}.graph-axis{stroke:#617780;stroke-width:1.8}.graph-curve{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.graph-label{fill:#596d74;font-size:12px}
+.endpoint-open{fill:#fff;stroke:var(--accent);stroke-width:2.5}.endpoint-closed{fill:var(--accent);stroke:#fff;stroke-width:1.8}
 .legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:8px 0}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:5px}
 .table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:12px 0}
@@ -139,6 +146,8 @@ input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(22,128,138,.12)
   .section-head{align-items:flex-start;flex-direction:column;gap:5px}
   .quadratic-points{grid-template-columns:minmax(0,1fr)}
   .quadratic-result-grid{grid-template-columns:minmax(0,1fr)}
+  .graph-wrap,.lab-graph{padding:6px}
+  .chart-tick-label{font-size:13px}
 }
 @media print{
   @page{size:A4;margin:13mm}
