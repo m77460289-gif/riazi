@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f9">
-  <meta name="description" content="سه نقطه از نمودار را انتخاب کن تا ضابطه و دلتا محاسبه شوند.">
+  <meta name="description" content="سه نقطه را انتخاب کن تا معادلهٔ تابع، دلتا و ریشه‌ها به دست بیایند.">
   <title>تابع درجه‌دو و محاسبه دلتا | ریاضی (۳)</title>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
@@ -26,7 +26,7 @@
   <main class="page-shell">
     <header class="page-heading">
       <div>
-        <div class="page-kicker">ابزار ۳ · تابع درجه‌دو</div>
+        <div class="page-kicker">تابع درجه‌دو</div>
         <h1>تابع درجه‌دو و محاسبه دلتا</h1>
         <p>سه نقطه از نمودار را انتخاب کن تا ضابطه و دلتا محاسبه شوند.</p>
         <p><a class="back-link" href="tools.html">← بازگشت به ابزارها</a></p>
@@ -34,7 +34,7 @@
     </header>
     <div class="tool-single"><article class="card quadratic-tool">
           <h3>نمودار ← تابع درجه دوم</h3>
-          <p>سه نقطه از نمودار را انتخاب کن. ضابطه، دلتا و ریشه‌ها محاسبه می‌شوند.</p>
+          <p>سه نقطه را روی نمودار انتخاب کن؛ نتیجه و مراحل محاسبه اینجا نمایش داده می‌شود.</p>
           <div class="lab-graph pick-graph" id="quadratic-picker" aria-label="صفحه مختصات برای انتخاب سه نقطه تابع درجه دوم"></div>
           <div class="quadratic-points no-print">
             <div class="quadratic-point">
@@ -52,13 +52,12 @@
               <label class="lab-field" for="quad-x3">x₃</label><input id="quad-x3" type="number" value="1" step="any">
               <label class="lab-field" for="quad-y3">y₃</label><input id="quad-y3" type="number" value="1" step="any">
             </div>
-            <button class="lab-button" id="solve-quadratic" type="button">پیدا کردن تابع و دلتا</button>
+            <button class="lab-button" id="solve-quadratic" type="button">حساب کردن تابع و دلتا</button>
             <button class="lab-button secondary" id="reset-quadratic" type="button">پاک کردن نقاط</button>
           </div>
           <p class="lab-status" id="quadratic-error" role="status" aria-live="polite"></p>
           <div id="quadratic-result" aria-live="polite"></div>
         </article></div>
   </main>
-  <footer class="page-footer">ریاضی (۳) · پودمان اول</footer>
 </body>
 </html>
