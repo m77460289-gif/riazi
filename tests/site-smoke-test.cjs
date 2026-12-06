@@ -179,6 +179,7 @@ for (const file of pageFiles) {
 {
   const html = fs.readFileSync("line-equation.html","utf8");
   const {context,document} = makeContext(html);
+  loadScript(context,"assets/graph.js");
   loadScript(context,"assets/tools.js");
   assert.match(document.getElementById("line-result").textContent,/y = x \+ 1/);
   clickPoint(document.getElementById("line-picker-svg"),-1,0);
@@ -188,6 +189,7 @@ for (const file of pageFiles) {
 {
   const html = fs.readFileSync("quadratic.html","utf8");
   const {context,document} = makeContext(html);
+  loadScript(context,"assets/graph.js");
   loadScript(context,"assets/tools.js");
   assert.match(document.getElementById("quadratic-result").textContent,/y = x²/);
   assert.match(document.getElementById("quadratic-result").textContent,/Δ = b² − 4ac = 0/);
@@ -204,6 +206,7 @@ for (const file of pageFiles) {
 {
   const html = fs.readFileSync("piecewise-graph.html","utf8");
   const {context,document} = makeContext(html);
+  loadScript(context,"assets/graph.js");
   loadScript(context,"assets/tools.js");
   assert.match(document.getElementById("piecewise-user-graph").innerHTML,/endpoint-open/);
   assert.match(document.getElementById("piecewise-user-graph").innerHTML,/endpoint-closed/);
@@ -222,6 +225,7 @@ for (const [file,group,graphIds] of [
 ]) {
   const html=fs.readFileSync(file,"utf8");
   const {context,document}=makeContext(html);
+  loadScript(context,"assets/graph.js");
   loadScript(context,"assets/lesson.js");
   for(const id of graphIds) {
     assert.match(document.getElementById(id).innerHTML,/graph-curve/,file+" draws "+id);
