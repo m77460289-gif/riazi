@@ -223,6 +223,24 @@ for (const [file,group,graphIds] of [
   option.dispatch("click");
   first.querySelectorAll(".check-btn")[0].dispatch("click");
   assert.match(first.querySelectorAll(".feedback")[0].textContent,/درست است/,file+" quiz feedback works");
+  if(file==="piecewise.html"){
+    document.getElementById("usage").value="20";
+    document.getElementById("usage").dispatch("input");
+    assert.match(document.getElementById("usage-result").innerHTML,/۱٬۰۰۰/, "piecewise usage calculator");
+  }
+  if(file==="trig.html"){
+    document.getElementById("angle").value=String(Math.PI/2);
+    document.getElementById("angle").dispatch("input");
+    assert.match(document.getElementById("height-result").innerHTML,/۲۰ متر/, "trigonometric slider");
+  }
+  if(file==="exponential.html"){
+    document.getElementById("years-growth").value="3";
+    document.getElementById("years-growth").dispatch("input");
+    document.getElementById("years-decay").value="3";
+    document.getElementById("years-decay").dispatch("input");
+    assert.match(document.getElementById("growth-result").textContent,/۸۰/, "exponential growth slider");
+    assert.match(document.getElementById("decay-result").textContent,/۱۰/, "exponential decay slider");
+  }
 }
 
 {
