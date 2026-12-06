@@ -134,9 +134,13 @@ function makeContext(html) {
   return {context,document,getPrintCalls:() => printCalls};
 }
 function clickPoint(svg, x, y) {
-  const X = 48 + ((x + 5) / 10) * 454;
-  const Y = 16 + ((5 - y) / 10) * 306;
-  svg.dispatch("click", {clientX:X,clientY:Y});
+  const plotLeft = 78, plotTop = 26, plotWidth = 538, plotHeight = 336;
+  const svgX = plotLeft + ((x + 5) / 10) * plotWidth;
+  const svgY = plotTop + ((5 - y) / 10) * plotHeight;
+  svg.dispatch("click", {
+    clientX:svgX / 640 * 520,
+    clientY:svgY / 420 * 360
+  });
 }
 
 const pageFiles = [
@@ -149,6 +153,7 @@ for (const file of pageFiles) {
   assert.doesNotMatch(html,/منبع|source-note|page-footer/,file+" has no source or repeated footer");
   const {context,document} = makeContext(html);
   loadScript(context, "assets/site.js");
+  if (html.includes('src="assets/graph.js"')) loadScript(context, "assets/graph.js");
   if (html.includes('src="assets/lesson.js"')) loadScript(context, "assets/lesson.js");
   if (html.includes('src="assets/tools.js"')) loadScript(context, "assets/tools.js");
   assert.match(html, /<title>[^<]+<\/title>/, file + " has a page title");
@@ -162,8 +167,10 @@ for (const file of pageFiles) {
 {
   const html = fs.readFileSync("function-graph.html","utf8");
   const {context,document} = makeContext(html);
+  loadScript(context,"assets/graph.js");
   loadScript(context,"assets/tools.js");
   assert.match(document.getElementById("function-graph").innerHTML,/graph-curve/);
+  assert.match(document.getElementById("function-graph").innerHTML,/chart-tick-label/);
   document.getElementById("function-expression").value = "x+2";
   document.getElementById("draw-function").dispatch("click");
   assert.match(document.getElementById("function-graph").innerHTML,/graph-curve/);
@@ -216,7 +223,10 @@ for (const [file,group,graphIds] of [
   const html=fs.readFileSync(file,"utf8");
   const {context,document}=makeContext(html);
   loadScript(context,"assets/lesson.js");
-  for(const id of graphIds) assert.match(document.getElementById(id).innerHTML,/graph-curve/,file+" draws "+id);
+  for(const id of graphIds) {
+    assert.match(document.getElementById(id).innerHTML,/graph-curve/,file+" draws "+id);
+    assert.match(document.getElementById(id).innerHTML,/chart-tick-label/,file+" labels "+id);
+  }
   const area=document.querySelectorAll(".quiz-area")[0];
   const cards=area.children[0].children[0].children;
   assert.equal(cards.length,3,file+" quiz renders");
@@ -252,4 +262,4 @@ for (const [file,group,graphIds] of [
   assert.equal(getPrintCalls(),1);
 }
 
-console.log("PASS: page initialization, source and footer cleanup, lesson graphs, quiz actions, function plotting, line equation, quadratic delta/roots, piecewise endpoints, third-rule toggle and print action.");
+console.log("PASS: page initialization, responsive chart axes and labels, lesson graphs, quiz actions, function plotting, line equation, quadratic delta/roots, piecewise endpoints, third-rule toggle and print action.");
