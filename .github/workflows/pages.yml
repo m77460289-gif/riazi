@@ -29,6 +29,7 @@ jobs:
           node --check assets/site.js
           node --check assets/lesson.js
           node --check assets/tools.js
+          node tests/site-smoke-test.cjs
           node <<'NODE'
           const fs = require("node:fs");
           const vm = require("node:vm");
