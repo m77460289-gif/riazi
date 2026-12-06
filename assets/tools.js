@@ -86,48 +86,30 @@ function parseMathExpression(source){
   return fn;
 }
 function axisNumber(value){
-  if(Math.abs(value)<1e-9)return "0";
-  return Number(value.toFixed(2)).toString();
+  return typeof chartFormat==="function"?chartFormat(value):Number(value.toFixed(2)).toString();
 }
 function buildFunctionSvg(fn,xmin,xmax){
-  const W=520,H=310,L=48,R=18,T=18,B=34,pw=W-L-R,ph=H-T-B;
-  const samples=[],count=700;
-  for(let i=0;i<=count;i++){
-    const x=xmin+(xmax-xmin)*i/count;
+  const samples=[];
+  const count=700;
+  for(let index=0;index<=count;index++){
+    const x=xmin+(xmax-xmin)*index/count;
     let y;
     try{y=fn(x);}catch(error){y=NaN;}
-    if(Number.isFinite(y)&&Math.abs(y)<100000000)samples.push({x,y});
-    else samples.push({x,y:NaN});
+    if(Number.isFinite(y)&&Math.abs(y)<100000000)samples.push(y);
   }
-  const valid=samples.filter(p=>Number.isFinite(p.y));
-  if(valid.length<2)throw new Error("برای این دامنه نقطه قابل رسم پیدا نشد.");
-  let minY=Math.min(0,...valid.map(p=>p.y)),maxY=Math.max(0,...valid.map(p=>p.y));
-  let span=maxY-minY;
+  if(samples.length<2)throw new Error("برای این دامنه نقطه قابل رسم پیدا نشد.");
+  let minY=Math.min(0,...samples),maxY=Math.max(0,...samples);
+  const span=maxY-minY;
   if(!Number.isFinite(span)||span>100000000)throw new Error("محدوده خروجی برای رسم بیش از حد بزرگ است؛ دامنه x را کوچک‌تر کن.");
-  const pad=span===0?1:span*.1;
-  minY-=pad;maxY+=pad;
-  const X=x=>L+(x-xmin)/(xmax-xmin)*pw;
-  const Y=y=>T+(maxY-y)/(maxY-minY)*ph;
-  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع واردشده">';
-  for(let i=0;i<=6;i++){
-    const x=xmin+(xmax-xmin)*i/6,y=minY+(maxY-minY)*i/6,px=X(x),py=Y(y);
-    svg+='<line class="graph-grid" x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(T+ph)+'"/>';
-    svg+='<line class="graph-grid" x1="'+L+'" y1="'+py+'" x2="'+(L+pw)+'" y2="'+py+'"/>';
-    svg+='<text class="graph-label" x="'+px+'" y="'+(H-10)+'" text-anchor="middle">'+axisNumber(x)+'</text>';
-    svg+='<text class="graph-label" x="'+(L-7)+'" y="'+(py+3)+'" text-anchor="end">'+axisNumber(y)+'</text>';
-  }
-  if(xmin<=0&&xmax>=0)svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
-  if(minY<=0&&maxY>=0)svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
-  let path="",active=false;
-  for(const point of samples){
-    if(!Number.isFinite(point.y)||point.y<minY||point.y>maxY){active=false;continue;}
-    path+=(active?" L ":" M ")+X(point.x).toFixed(2)+" "+Y(point.y).toFixed(2);
-    active=true;
-  }
-  svg+='<path class="graph-curve" d="'+path+'"/>';
-  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text>';
-  svg+='<text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
-  return {svg,minY,maxY};
+  const padding=span===0?1:span*.12;
+  minY-=padding;
+  maxY+=padding;
+  const chart=renderMathChart({
+    xMin:xmin,xMax:xmax,yMin:minY,yMax:maxY,
+    ariaLabel:"نمودار تابع واردشده",
+    curves:[{fn}]
+  });
+  return {svg:chart.svg,minY,maxY};
 }
 function renderFunctionValues(fn,xmin,xmax){
   const root=document.getElementById("function-values");
@@ -194,35 +176,31 @@ function lineEquation(m,b){
 const lineState=[];
 function renderLinePicker(){
   const root=document.getElementById("line-picker");
-  const W=520,H=360,L=48,R=18,T=16,B=38,pw=W-L-R,ph=H-T-B;
-  const X=x=>L+(x+5)/10*pw,Y=y=>T+(5-y)/10*ph;
-  let svg='<svg id="line-picker-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="برای انتخاب نقاط روی صفحه مختصات کلیک کن">';
-  for(let i=-5;i<=5;i++){
-    svg+='<line class="graph-grid" x1="'+X(i)+'" y1="'+T+'" x2="'+X(i)+'" y2="'+(T+ph)+'"/>';
-    svg+='<line class="graph-grid" x1="'+L+'" y1="'+Y(i)+'" x2="'+(L+pw)+'" y2="'+Y(i)+'"/>';
-    svg+='<text class="graph-label" x="'+X(i)+'" y="'+(H-13)+'" text-anchor="middle">'+i+'</text>';
-    if(i!==0)svg+='<text class="graph-label" x="'+(L-9)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+i+'</text>';
-  }
-  svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
-  svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
+  if(!root)return;
+  const curves=[];
   if(lineState.length===2&&Math.abs(lineState[1].x-lineState[0].x)>1e-9){
     const m=(lineState[1].y-lineState[0].y)/(lineState[1].x-lineState[0].x);
     const b=lineState[0].y-m*lineState[0].x;
-    svg+='<path class="graph-curve" d="M '+X(-5)+' '+Y(m*(-5)+b)+' L '+X(5)+' '+Y(m*5+b)+'"/>';
+    curves.push({fn:x=>m*x+b});
   }
-  lineState.forEach((point,index)=>{
-    svg+='<circle cx="'+X(point.x)+'" cy="'+Y(point.y)+'" r="6" fill="#65d5e8" stroke="#0d1628" stroke-width="2"/>';
-    svg+='<text class="graph-label" x="'+(X(point.x)+9)+'" y="'+(Y(point.y)-9)+'">'+(index+1)+'</text>';
+  const chart=renderMathChart({
+    svgId:"line-picker-svg",
+    xMin:-5,xMax:5,yMin:-5,yMax:5,xStep:1,yStep:1,
+    ariaLabel:"برای انتخاب دو نقطه روی صفحه مختصات کلیک کن",
+    curves,
+    points:lineState.map((point,index)=>({x:point.x,y:point.y,label:index===0?"A":"B"}))
   });
-  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text><text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
-  root.innerHTML=svg;
-  const chart=document.getElementById("line-picker-svg");
-  chart.addEventListener("click",event=>{
-    const rect=chart.getBoundingClientRect();
-    const px=(event.clientX-rect.left)/rect.width*W,py=(event.clientY-rect.top)/rect.height*H;
-    if(px<L||px>L+pw||py<T||py>T+ph)return;
-    const x=Math.max(-5,Math.min(5,Math.round((px-L)/pw*10-5)));
-    const y=Math.max(-5,Math.min(5,Math.round(5-(py-T)/ph*10)));
+  root.innerHTML=chart.svg;
+  const svg=document.getElementById("line-picker-svg");
+  svg.addEventListener("click",event=>{
+    const rect=svg.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const px=(event.clientX-rect.left)/rect.width*chart.width;
+    const py=(event.clientY-rect.top)/rect.height*chart.height;
+    const plot=chart.plot;
+    if(px<plot.left||px>plot.left+plot.width||py<plot.top||py>plot.top+plot.height)return;
+    const x=Math.max(-5,Math.min(5,Math.round(-5+(px-plot.left)/plot.width*10)));
+    const y=Math.max(-5,Math.min(5,Math.round(5-(py-plot.top)/plot.height*10)));
     if(lineState.length===2)lineState.length=0;
     lineState.push({x,y});
     const index=lineState.length;
@@ -315,40 +293,26 @@ function formatQuadraticEquation(a,b,c){
 const quadraticState=[];
 function renderQuadraticPicker(model){
   const root=document.getElementById("quadratic-picker");
-  const W=520,H=360,L=48,R=18,T=16,B=38,pw=W-L-R,ph=H-T-B;
-  const X=x=>L+(x+5)/10*pw,Y=y=>T+(5-y)/10*ph;
-  let svg='<svg id="quadratic-picker-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="برای انتخاب سه نقطه نمودار کلیک کن">';
-  for(let i=-5;i<=5;i++){
-    svg+='<line class="graph-grid" x1="'+X(i)+'" y1="'+T+'" x2="'+X(i)+'" y2="'+(T+ph)+'"/>';
-    svg+='<line class="graph-grid" x1="'+L+'" y1="'+Y(i)+'" x2="'+(L+pw)+'" y2="'+Y(i)+'"/>';
-    svg+='<text class="graph-label" x="'+X(i)+'" y="'+(H-13)+'" text-anchor="middle">'+i+'</text>';
-    if(i!==0)svg+='<text class="graph-label" x="'+(L-9)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+i+'</text>';
-  }
-  svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
-  svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
-  if(model){
-    let path="",active=false;
-    for(let i=0;i<=220;i++){
-      const x=-5+10*i/220,y=model.a*x*x+model.b*x+model.c;
-      if(!Number.isFinite(y)||y< -5||y>5){active=false;continue;}
-      path+=(active?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2);
-      active=true;
-    }
-    svg+='<path class="graph-curve" d="'+path+'"/>';
-  }
-  quadraticState.forEach((point,index)=>{
-    svg+='<circle cx="'+X(point.x)+'" cy="'+Y(point.y)+'" r="6" fill="#65d5e8" stroke="#0d1628" stroke-width="2"/>';
-    svg+='<text class="graph-label" x="'+(X(point.x)+9)+'" y="'+(Y(point.y)-9)+'">'+(index+1)+'</text>';
+  if(!root)return;
+  const curves=model?[{fn:x=>model.a*x*x+model.b*x+model.c}]:[];
+  const chart=renderMathChart({
+    svgId:"quadratic-picker-svg",
+    xMin:-5,xMax:5,yMin:-5,yMax:5,xStep:1,yStep:1,
+    ariaLabel:"برای انتخاب سه نقطه روی نمودار کلیک کن",
+    curves,
+    points:quadraticState.map((point,index)=>({x:point.x,y:point.y,label:["A","B","C"][index]}))
   });
-  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text><text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
-  root.innerHTML=svg;
-  const chart=document.getElementById("quadratic-picker-svg");
-  chart.addEventListener("click",event=>{
-    const rect=chart.getBoundingClientRect();
-    const px=(event.clientX-rect.left)/rect.width*W,py=(event.clientY-rect.top)/rect.height*H;
-    if(px<L||px>L+pw||py<T||py>T+ph)return;
-    const x=Math.max(-5,Math.min(5,Math.round((px-L)/pw*10-5)));
-    const y=Math.max(-5,Math.min(5,Math.round(5-(py-T)/ph*10)));
+  root.innerHTML=chart.svg;
+  const svg=document.getElementById("quadratic-picker-svg");
+  svg.addEventListener("click",event=>{
+    const rect=svg.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const px=(event.clientX-rect.left)/rect.width*chart.width;
+    const py=(event.clientY-rect.top)/rect.height*chart.height;
+    const plot=chart.plot;
+    if(px<plot.left||px>plot.left+plot.width||py<plot.top||py>plot.top+plot.height)return;
+    const x=Math.max(-5,Math.min(5,Math.round(-5+(px-plot.left)/plot.width*10)));
+    const y=Math.max(-5,Math.min(5,Math.round(5-(py-plot.top)/plot.height*10)));
     if(quadraticState.length===3)quadraticState.length=0;
     quadraticState.push({x,y});
     const index=quadraticState.length;
@@ -454,56 +418,36 @@ function validatePiecewiseIntervals(pieces){
   return sorted;
 }
 function buildPiecewiseGraph(pieces){
-  const W=560,H=340,L=52,R=18,T=18,B=38,pw=W-L-R,ph=H-T-B;
   const minX=Math.min(...pieces.map(piece=>piece.start));
   const maxX=Math.max(...pieces.map(piece=>piece.end));
-  const spanX=maxX-minX;
-  if(!Number.isFinite(spanX)||spanX<=0)throw new Error("محدوده رسم معتبر نیست.");
-  const X=x=>L+(x-minX)/spanX*pw;
   const values=[];
+  const curves=[];
+  const points=[];
   pieces.forEach(piece=>{
     const startValue=piece.fn(piece.start),endValue=piece.fn(piece.end);
     if(!Number.isFinite(startValue)||!Number.isFinite(endValue))throw new Error("مقدار تابع در دو سر هر بازه باید قابل محاسبه باشد.");
     values.push(startValue,endValue);
-    for(let i=0;i<=180;i++){
-      const x=piece.start+(piece.end-piece.start)*i/180;
+    for(let index=0;index<=180;index++){
+      const x=piece.start+(piece.end-piece.start)*index/180;
       const y=piece.fn(x);
       if(Number.isFinite(y)&&Math.abs(y)<100000000)values.push(y);
     }
+    curves.push({fn:x=>x>=piece.start&&x<=piece.end?piece.fn(x):NaN});
+    points.push(
+      {x:piece.start,y:startValue,filled:piece.startClosed},
+      {x:piece.end,y:endValue,filled:piece.endClosed}
+    );
   });
   const minY=Math.min(0,...values),maxY=Math.max(0,...values);
-  if(!Number.isFinite(maxY-minY)||(maxY-minY)>100000000)throw new Error("محدوده خروجی برای رسم بیش از حد بزرگ است.");
-  const pad=(maxY-minY)||1;
-  const lowY=minY-pad*.1,highY=maxY+pad*.1;
-  const Y=y=>T+(highY-y)/(highY-lowY)*ph;
-  let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="نمودار تابع چندضابطه‌ای با سرهای باز و بسته">';
-  for(let i=0;i<=6;i++){
-    const x=minX+spanX*i/6,y=lowY+(highY-lowY)*i/6;
-    svg+='<line class="graph-grid" x1="'+X(x)+'" y1="'+T+'" x2="'+X(x)+'" y2="'+(T+ph)+'"/>';
-    svg+='<line class="graph-grid" x1="'+L+'" y1="'+Y(y)+'" x2="'+(L+pw)+'" y2="'+Y(y)+'"/>';
-    svg+='<text class="graph-label" x="'+X(x)+'" y="'+(H-12)+'" text-anchor="middle">'+axisNumber(x)+'</text>';
-    svg+='<text class="graph-label" x="'+(L-8)+'" y="'+(Y(y)+3)+'" text-anchor="end">'+axisNumber(y)+'</text>';
-  }
-  if(minX<=0&&maxX>=0)svg+='<line class="graph-axis" x1="'+X(0)+'" y1="'+T+'" x2="'+X(0)+'" y2="'+(T+ph)+'"/>';
-  if(lowY<=0&&highY>=0)svg+='<line class="graph-axis" x1="'+L+'" y1="'+Y(0)+'" x2="'+(L+pw)+'" y2="'+Y(0)+'"/>';
-  pieces.forEach(piece=>{
-    let path="",active=false;
-    for(let i=0;i<=180;i++){
-      const x=piece.start+(piece.end-piece.start)*i/180;
-      const y=piece.fn(x);
-      if(!Number.isFinite(y)||Math.abs(y)>100000000){active=false;continue;}
-      path+=(active?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2);
-      active=true;
-    }
-    svg+='<path class="graph-curve" d="'+path+'"/>';
-    const startClass=piece.startClosed?"endpoint-closed":"endpoint-open";
-    const endClass=piece.endClosed?"endpoint-closed":"endpoint-open";
-    svg+='<circle class="'+startClass+'" cx="'+X(piece.start)+'" cy="'+Y(piece.fn(piece.start))+'" r="5.5"/>';
-    svg+='<circle class="'+endClass+'" cx="'+X(piece.end)+'" cy="'+Y(piece.fn(piece.end))+'" r="5.5"/>';
+  const span=maxY-minY;
+  if(!Number.isFinite(span)||span>100000000)throw new Error("محدوده خروجی برای رسم بیش از حد بزرگ است.");
+  const padding=span===0?1:span*.12;
+  const chart=renderMathChart({
+    xMin:minX,xMax:maxX,yMin:minY-padding,yMax:maxY+padding,
+    ariaLabel:"نمودار تابع چندضابطه‌ای با نقطه‌های باز و بسته",
+    curves,points,xLabel:"x",yLabel:"y"
   });
-  svg+='<text class="graph-label" x="'+(L+pw-4)+'" y="'+(H-2)+'" text-anchor="end">x</text>';
-  svg+='<text class="graph-label" x="'+(L+7)+'" y="'+(T+10)+'">y</text></svg>';
-  return svg;
+  return chart.svg;
 }
 function drawPiecewiseFunction(){
   const error=document.getElementById("piecewise-error");
