@@ -44,7 +44,8 @@ function renderMathChart(options) {
   const yTicks = config.yTicks || chartTicks(yMin, yMax, 5, config.yStep);
   const escape = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-  let svg = '<svg class="math-chart" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escape(config.ariaLabel || "نمودار تابع") + '" preserveAspectRatio="xMidYMid meet">';
+  const svgId = config.svgId ? ' id="' + escape(config.svgId) + '"' : "";
+  let svg = '<svg class="math-chart"' + svgId + ' viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escape(config.ariaLabel || "نمودار تابع") + '" preserveAspectRatio="xMidYMid meet">';
   svg += '<defs><clipPath id="' + id + '"><rect x="' + left + '" y="' + top + '" width="' + plotWidth + '" height="' + plotHeight + '"/></clipPath></defs>';
   svg += '<rect class="chart-background" x="' + left + '" y="' + top + '" width="' + plotWidth + '" height="' + plotHeight + '" rx="4"/>';
 
