@@ -199,6 +199,7 @@ for (const file of pageFiles) {
   loadScript(context,"assets/tools.js");
   assert.match(document.getElementById("piecewise-user-graph").innerHTML,/endpoint-open/);
   assert.match(document.getElementById("piecewise-user-graph").innerHTML,/endpoint-closed/);
+  document.getElementById("piece-2-end-closed").checked = false;
   document.getElementById("piece-3-enabled").checked = true;
   document.getElementById("piece-3-enabled").dispatch("change",{target:{checked:true}});
   assert.equal(document.getElementById("piece-3-expression").disabled,false);
