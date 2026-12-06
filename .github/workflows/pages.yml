@@ -59,9 +59,11 @@ jobs:
           };
           const lessonContext = { document: mockDocument, Intl, Math, Number, String, Array, Object };
           vm.createContext(lessonContext);
+          vm.runInContext(fs.readFileSync("assets/graph.js", "utf8"), lessonContext);
           vm.runInContext(fs.readFileSync("assets/lesson.js", "utf8"), lessonContext);
           const toolContext = { document: mockDocument, Intl, Math, Number, String, Array, Object };
           vm.createContext(toolContext);
+          vm.runInContext(fs.readFileSync("assets/graph.js", "utf8"), toolContext);
           const toolSource = fs.readFileSync("assets/tools.js", "utf8");
           vm.runInContext(toolSource, toolContext);
           const mathTests = `
