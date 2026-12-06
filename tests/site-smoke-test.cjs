@@ -115,9 +115,7 @@ class FakeDocument {
     const pattern = /<([A-Za-z][\w-]*)\b[^>]*\bid="([^"]+)"[^>]*>/g;
     let match;
     while ((match = pattern.exec(markup))) {
-      if (!this.elements.has(match[2])) {
-        this.elements.set(match[2], new FakeElement(this, match[1], {id:match[2]}));
-      }
+      this.elements.set(match[2], new FakeElement(this, match[1], {id:match[2]}));
     }
   }
 }
@@ -156,7 +154,7 @@ for (const file of pageFiles) {
   if (html.includes('src="assets/lesson.js"')) {
     const area = document.querySelectorAll(".quiz-area")[0];
     assert.ok(area, file + " has a quiz area");
-    assert.equal(area.children[0]?.children[1]?.children.length, 3, file + " renders 3 quiz cards");
+    assert.equal(area.children[0]?.children[0]?.children.length, 3, file + " renders 3 quiz cards");
   }
 }
 
@@ -218,7 +216,7 @@ for (const [file,group,graphIds] of [
   loadScript(context,"assets/lesson.js");
   for(const id of graphIds) assert.match(document.getElementById(id).innerHTML,/graph-curve/,file+" draws "+id);
   const area=document.querySelectorAll(".quiz-area")[0];
-  const cards=area.children[0].children[1].children;
+  const cards=area.children[0].children[0].children;
   assert.equal(cards.length,3,file+" quiz renders");
   const first=cards[0],option=first.querySelectorAll(".option")[0];
   option.dispatch("click");
