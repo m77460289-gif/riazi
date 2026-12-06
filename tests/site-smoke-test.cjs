@@ -146,6 +146,7 @@ const pageFiles = [
 ];
 for (const file of pageFiles) {
   const html = fs.readFileSync(file, "utf8");
+  assert.doesNotMatch(html,/منبع|source-note|page-footer/,file+" has no source or repeated footer");
   const {context,document} = makeContext(html);
   loadScript(context, "assets/site.js");
   if (html.includes('src="assets/lesson.js"')) loadScript(context, "assets/lesson.js");
@@ -213,8 +214,6 @@ for (const [file,group,graphIds] of [
   ["exponential.html","exponential",["graph-growth","graph-decay"]]
 ]) {
   const html=fs.readFileSync(file,"utf8");
-  assert.match(html,/class="source-note"/,file+" keeps source attribution");
-  assert.doesNotMatch(html,/class="page-footer"/,file+" has no duplicate footer");
   const {context,document}=makeContext(html);
   loadScript(context,"assets/lesson.js");
   for(const id of graphIds) assert.match(document.getElementById(id).innerHTML,/graph-curve/,file+" draws "+id);
@@ -253,4 +252,4 @@ for (const [file,group,graphIds] of [
   assert.equal(getPrintCalls(),1);
 }
 
-console.log("PASS: page initialization, compact lesson footer, source attribution, lesson graphs, quiz actions, function plotting, line equation, quadratic delta/roots, piecewise endpoints, third-rule toggle and print action.");
+console.log("PASS: page initialization, source and footer cleanup, lesson graphs, quiz actions, function plotting, line equation, quadratic delta/roots, piecewise endpoints, third-rule toggle and print action.");
